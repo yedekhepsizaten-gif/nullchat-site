@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NullChat tanıtım sitesi</title>
+<meta name="claude:search" content="NullChat sohbet uygulamasının tanıtım sitesi. Telefon görünümünde canlı sohbet, yazdığın mesajın şifrelenmiş hâli, kendini silen GhostChat mesajları, sesli arama, 8 haneli PIN kilidi ve renk seçimi denenebilir. Koyu mavi giriş bandı, beyaz bölümler ve yeşil sohbet ekranları; mesajlaşma uygulaması açılış sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07112e);--ink:light-dark(#0b1533,#e8eefc);--soft:light-dark(#5a6683,#9fb0d6);
+--band:light-dark(#f1f5ff,#0c1a44);--line:light-dark(#dfe6f5,#1d2d5c);
+--deep:#0a1d5c;--deep2:#1239a8;--cyan:#55dcff;--acc:#12805c;--accL:#1fbf75;--red:#ef4444}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;font-weight:800;line-height:1.08;margin:0 0 14px}
+h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 14px}a{color:inherit}
+.band{padding-block:clamp(48px,7vw,100px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* üst menü */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .brand{display:flex;align-items:center;gap:10px;font:800 21px Manrope,sans-serif;text-decoration:none}
+nav .brand b{color:var(--cyan)}
+nav .links{display:flex;gap:18px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+.get{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;background:#fff;color:var(--deep);font-weight:600;text-decoration:none;border:0}
+.get svg{width:20px;height:20px}
+nav .get{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:760px){nav .links{display:none}nav .get{margin-left:auto}}
+
+/* giriş */
+.hero{background:radial-gradient(120% 90% at 80% 10%,var(--deep2),var(--deep) 60%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:26px 26px;mask-image:linear-gradient(90deg,#000,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,70px);align-items:center;position:relative}
+.hero h1 b{color:var(--cyan);font-weight:800}
+.hero .lead{color:#c9d6ff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.08);font-size:15px}
+.chips svg{width:17px;height:17px;color:var(--cyan)}
+.note{font-size:13px;color:#a9b9e8;margin-top:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .stage{order:2}}
+
+/* telefon */
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:min(330px,88vw);aspect-ratio:9/18.6;border-radius:44px;background:#0d0f14;padding:11px;box-shadow:0 30px 60px rgba(0,0,20,.5),inset 0 0 0 2px #2a2f3a;position:relative}
+.phone::after{content:"";position:absolute;top:20px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0d0f14;z-index:3}
+.scr{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:var(--pbg,#eef3f0);color:#111b21;position:relative}
+.sb{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:12px;font-weight:600;color:#fff;background:var(--pc,var(--acc))}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px 12px;background:var(--pc,var(--acc));color:#fff}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.top small{display:flex;align-items:center;gap:4px;font-size:12px;opacity:.9}
+.top small svg{width:12px;height:12px}
+.msgs{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px;background:var(--wall,#e9efe9)}
+.m{max-width:80%;padding:7px 10px 5px;border-radius:14px;font-size:14px;line-height:1.35;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .35s ease-out both;word-wrap:break-word}
+.m.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.m.out{background:var(--pb,#d3f5dd);align-self:flex-end;border-bottom-right-radius:4px}
+.m i{display:block;text-align:right;font-style:normal;font-size:11px;color:#667781;margin-top:2px}
+.m i .tk{color:#8696a0}.m i .tk.seen{color:#2b9bf4}
+.typing{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:4px}
+.typing span{width:7px;height:7px;border-radius:50%;background:#9aa7b0;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+.cmp{display:flex;gap:8px;padding:8px 10px 14px;background:var(--wall,#e9efe9)}
+.cmp input{flex:1;height:42px;border-radius:21px;border:0;padding:0 16px;font:16px Inter,sans-serif;background:#fff;color:#111b21}
+.cmp button{width:42px;height:42px;border-radius:50%;border:0;background:var(--pc,var(--acc));color:#fff;display:grid;place-items:center}
+.cmp svg{width:18px;height:18px}
+.wire{width:min(420px,92vw);border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);padding:10px 14px;font-size:13px;color:#c9d6ff}
+.wire code{display:block;font:12px/1.45 ui-monospace,Menlo,monospace;color:var(--cyan);overflow-wrap:anywhere;max-height:3em;overflow:hidden}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+
+/* bölüm iskeleti */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.alt{background:var(--band)}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--accL) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100%}
+.card{border-radius:24px;background:var(--bg);border:1px solid var(--line);padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px rgba(10,29,92,.08)}
+
+/* şifre gösterimi */
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.pipe .st{border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--bg)}
+.pipe .st h3{font-size:15px;margin-bottom:8px;color:var(--soft);font-family:Inter,sans-serif;font-weight:600}
+.pipe .mid{background:var(--deep);color:#fff;border:0}
+.pipe .mid h3{color:#a9b9e8}
+.pipe .mid code{font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--cyan);overflow-wrap:anywhere}
+.pipe .ar{display:grid;place-items:center;color:var(--soft)}
+.pipe .ar svg{width:26px;height:26px}
+.pipe textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px Inter,sans-serif;background:var(--band);color:var(--ink);resize:vertical}
+.pipe .out{font-size:17px;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:860px){.pipe{grid-template-columns:1fr}.pipe .ar{transform:rotate(90deg);height:26px}}
+.small{font-size:13px;color:var(--soft);margin-top:12px}
+
+/* ghost */
+.ghost{background:#0b0d1c;color:#e8eefc}
+.ghost .lead{color:#a6b0d8}
+.gbox{border-radius:26px;background:linear-gradient(160deg,#1a1f3d,#0f1226);border:1px solid #2a3160;padding:18px;min-height:360px;display:flex;flex-direction:column;gap:10px}
+.gbar{display:flex;align-items:center;gap:10px;font-weight:600}
+.gbar .ram{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:999px;background:#25306a;color:#b8c6ff}
+.glist{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.gm{align-self:flex-start;max-width:85%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#262c56;animation:pop .35s both;transition:opacity .8s,filter .8s,transform .8s}
+.gm.me{align-self:flex-end;background:#3b3f9a}
+.gm.gone{opacity:0;filter:blur(6px);transform:translateY(-10px) scale(.9)}
+.ring{width:22px;height:22px;flex:none}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:rgba(255,255,255,.15)}.ring .fg{stroke:#9db0ff;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.grow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #3a4278;background:#1b2147;color:#e8eefc}
+.pill[aria-pressed=true]{background:#9db0ff;color:#0b0d1c;border-color:#9db0ff}
+.pill.wipe{margin-left:auto;background:#ef4444;border-color:#ef4444;color:#fff}
+.gin{display:flex;gap:8px}
+.gin input{flex:1;height:44px;border-radius:12px;border:1px solid #3a4278;background:#141838;color:#fff;padding:0 14px;font:16px Inter,sans-serif}
+.gin button{height:44px;padding:0 16px;border:0;border-radius:12px;background:#9db0ff;color:#0b0d1c;font-weight:600}
+
+/* arama */
+.callw{display:flex;justify-content:center}
+.call{--pbg:linear-gradient(170deg,#1aa260,#0b6a4b 70%,#0a4b6b)}
+.call .scr{background:var(--pbg);color:#fff;align-items:center;justify-content:space-between;padding:54px 18px 26px;text-align:center}
+.call .badge{font-size:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.15)}
+.call .badge svg{width:12px;height:12px}
+.cav{position:relative;width:132px;height:132px;margin:20px auto 16px}
+.cav .av{width:132px;height:132px;font-size:52px;background:#e3735e;position:relative;z-index:1}
+.cav .wave{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);opacity:0}
+.calling .wave{animation:wave 2s infinite}.calling .wave:nth-child(2){animation-delay:.66s}.calling .wave:nth-child(3){animation-delay:1.33s}
+@keyframes wave{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.call h3{font-size:26px;margin:0}
+.cst{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.18);font-variant-numeric:tabular-nums}
+.cbtns{display:flex;justify-content:center;gap:22px;width:100%;padding:16px;border-radius:24px;background:rgba(255,255,255,.12)}
+.cb{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}
+.cb button{width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center}
+.cb button svg{width:22px;height:22px}
+.cb button[aria-pressed=true]{background:#fff;color:#0b6a4b}
+.cb .go{background:#1fbf75}.cb .end{background:var(--red)}
+
+/* kilit */
+.lock{--pbg:linear-gradient(165deg,#1d3fb8,#0a1d5c 70%)}
+.lock .scr{background:var(--pbg);color:#fff;align-items:center;padding:48px 20px 22px;text-align:center}
+.lclock{font:600 44px Manrope,sans-serif;letter-spacing:1px}
+.ldate{font-size:13px;opacity:.75;margin-bottom:18px}
+.dots{display:flex;gap:9px;justify-content:center;margin:12px 0 6px}
+.dots span{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.7);transition:background .15s}
+.dots span.on{background:#fff}
+.dots.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lmsg{min-height:22px;font-size:13px;color:#cdd8ff}
+.pad{display:grid;grid-template-columns:repeat(3,58px);gap:10px 18px;justify-content:center;margin-top:auto}
+.pad button{width:58px;height:58px;border-radius:50%;border:0;background:rgba(255,255,255,.13);color:#fff;font:600 22px Manrope,sans-serif}
+.pad button:disabled{opacity:.35}
+.pad .fp{background:transparent}.pad .fp svg{width:30px;height:30px}
+.pad .del{background:transparent;font-size:15px}
+.unl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(165deg,#1aa260,#0b6a4b);opacity:0;pointer-events:none;transition:opacity .4s;font:800 22px Manrope,sans-serif}
+.unl.show{opacity:1;pointer-events:auto}
+.unl button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#fff;color:#0b6a4b;font-weight:600}
+
+/* renk */
+.sw{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.sw button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tone .scr{transition:background .3s}
+
+/* özellik ızgarası */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:30px}
+.grid .card h3{display:flex;align-items:center;gap:10px}
+.grid .card svg{width:26px;height:26px;color:var(--deep2);flex:none}
+:root[data-theme=dark] .grid .card svg{color:var(--cyan)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .grid .card svg{color:var(--cyan)}}
+.grid .card p{color:var(--soft);margin:0}
+
+/* açık söz */
+.honest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:26px}
+.honest div{padding:18px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.honest b{display:block;margin-bottom:4px}
+.honest span{color:var(--soft)}
+
+/* son çağrı ve alt */
+.cta{background:var(--deep);color:#fff;text-align:center}
+.cta .lead{color:#c9d6ff;margin-inline:auto}
+footer{background:#060f33;color:#9fb0d6;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+footer a{color:#dfe7ff}
+footer .r{margin-left:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.3-1.8L14.3 21 12 19.2 9.7 21l-2.4-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1.6 4.4-2.1 1.5a11 11 0 0 0 6 6l1.5-2.1L21 14.4v3A2.6 2.6 0 0 1 18.3 20 15.6 15.6 0 0 1 4 5.7 2.6 2.6 0 0 1 6.6 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5a8 8 0 0 1 11 0"/><path d="M5 11a7 7 0 0 1 14 0v2"/><path d="M8.5 20a10 10 0 0 0 .5-3.5V11a3 3 0 0 1 6 0v5.5"/><path d="M12 11v5.5a12 12 0 0 1-1.2 5"/><path d="M15 20.5a14 14 0 0 0 .8-2"/></g></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4l2.5 8zM5.5 12H13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M4.5 2.8 14 12l-9.5 9.2a1.6 1.6 0 0 1-.6-1.3V4.1c0-.5.2-1 .6-1.3z" fill="#00c3ff"/><path d="M17.6 8.6 14 12 4.5 2.8 17.2 9.9z" fill="#00e07a"/><path d="M17.6 15.4 14 12l-9.5 9.2 12.7-7.1z" fill="#ff3d57"/><path d="M17.6 8.6 21 10.5c1.2.7 1.2 2.3 0 3l-3.4 1.9L14 12z" fill="#ffc400"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.8-3.4 8.2-8 9-4.6-.8-8-4.2-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M9 7l1.5-3h3L15 7M3 3l18 18"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></g></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
+  <symbol id="i-spk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></g></symbol>
+</svg>
+
+<nav aria-label="Ana menü">
+  <a class="brand" href="#ust">
+    <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b63f5"/><stop offset="1" stop-color="#19c2ee"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M38 44V34a12 12 0 0 1 24 0v10"/><path d="M41 47a15 15 0 1 1-12 24l-6 6 2-10"/><path d="M59 47a15 15 0 1 0 12 24l6 6-2-10"/></g></svg>
+    <span>Null<b>Chat</b></span>
+  </a>
+  <div class="links"><a href="#sifre">Şifreleme</a><a href="#ghost">GhostChat</a><a href="#arama">Arama</a><a href="#kilit">Kilit</a><a href="#gizlilik">Gizlilik</a></div>
+  <a class="get" href="https://play.google.com/store/apps/details?id=com.anonim.chat"><svg><use href="#i-play"/></svg>İndir</a>
+</nav>
+
+<header class="hero band" id="ust">
+  <div class="wrap">
+    <div>
+      <h1>Sade, hızlı ve <b>iz bırakmayan</b> sohbet.</h1>
+      <p class="lead">Yazdığın her şey telefonunda şifrelenir, yalnızca karşındaki kişinin telefonunda açılır. Arada kimse okuyamaz, biz de dahil. Reklam yok.</p>
+      <div class="chips">
+        <span><svg><use href="#i-lock"/></svg>Uçtan uca şifreli</span>
+        <span><svg><use href="#i-ghost"/></svg>GhostChat</span>
+        <span><svg><use href="#i-phone"/></svg>Sesli arama</span>
+        <span><svg><use href="#i-finger"/></svg>Parmak izi kilidi</span>
+      </div>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.anonim.chat"><svg><use href="#i-play"/></svg>Google Play'den indir</a>
+      <p class="note">Android için. Telefondaki sohbete bir şey yaz: aşağıda yolda nasıl göründüğünü gör.</p>
+    </div>
+    <div class="stage">
+      <div class="phone" id="heroPhone">
+        <div class="scr">
+          <div class="sb"><span>12:30</span><span>%84</span></div>
+          <div class="top"><div class="av" style="background:#e3735e">S</div><div><b>Sakine</b><small><svg><use href="#i-lock"/></svg>Uçtan uca şifreli</small></div></div>
+          <div class="msgs" id="heroMsgs" aria-live="polite"></div>
+          <form class="cmp" id="heroForm"><input id="heroIn" maxlength="120" placeholder="Mesaj yaz" autocomplete="off" aria-label="Mesaj yaz"><button aria-label="Gönder"><svg><use href="#i-send"/></svg></button></form>
+        </div>
+      </div>
+      <div class="wire"><span>Sunucunun gördüğü:</span><code id="heroWire">—</code></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="sifre">
+  <div class="wrap">
+    <h2>Yolda yalnızca anlamsız karakterler görünür</h2>
+    <p class="lead">Aşağıya bir şey yaz. Ortadaki kutu, mesajın telefonundan çıktıktan sonra internette ve sunucuda nasıl göründüğünü gösterir. Anahtar yalnızca iki telefonda vardır.</p>
+    <div class="pipe" style="margin-top:28px">
+      <div class="st"><h3>Senin telefonun</h3><textarea id="encIn" maxlength="200">Akşam 8'de buluşalım mı?</textarea></div>
+      <div class="ar"><svg><use href="#i-arrow"/></svg></div>
+      <div class="st mid"><h3>İnternette ve sunucuda</h3><code id="encOut">…</code></div>
+      <div class="ar"><svg><use href="#i-arrow"/></svg></div>
+      <div class="st"><h3>Sakine'nin telefonu</h3><div class="out" id="encBack"></div></div>
+    </div>
+    <p class="small">Bu sayfada tarayıcının kendi AES-GCM şifrelemesiyle her yazışta yeni bir anahtar üretilir; gösterim amaçlıdır. Mesajlar, fotoğraflar, videolar, sesli mesajlar, GIF'ler ve çıkartmalar uygulamada uçtan uca şifrelidir.</p>
+  </div>
+</section>
+
+<section class="band ghost" id="ghost">
+  <div class="wrap two">
+    <div>
+      <h2>GhostChat: hiç yazılmayan sohbet</h2>
+      <p class="lead">GhostChat odalarındaki mesajlar yalnızca cihazların belleğinde durur. Diske, veritabanına ya da sunucuya hiç yazılmaz. İmha süresini sen seçersin; uygulama kapanınca konuşma bellekten de silinir.</p>
+      <ul class="ticks"><li>Otomatik imha süresi sende</li><li>Uygulama kapanınca hiçbir şey kalmaz</li><li>Ekran görüntüsü ve ekran kaydı engelli</li></ul>
+    </div>
+    <div class="gbox">
+      <div class="gbar"><svg width="22" height="22"><use href="#i-ghost"/></svg>Gece odası<span class="ram">Yalnızca RAM</span></div>
+      <div class="glist" id="glist" aria-live="polite"></div>
+      <div class="grow" role="group" aria-label="İmha süresi">
+        <span style="font-size:14px;color:#a6b0d8">İmha:</span>
+        <button class="pill" data-t="5" aria-pressed="false">5 sn</button>
+        <button class="pill" data-t="10" aria-pressed="true">10 sn</button>
+        <button class="pill" data-t="30" aria-pressed="false">30 sn</button>
+        <button class="pill wipe" id="gwipe">Uygulamayı kapat</button>
+      </div>
+      <form class="gin" id="gform"><input id="gin" maxlength="80" placeholder="Kaybolacak bir mesaj yaz" autocomplete="off" aria-label="GhostChat mesajı"><button>Gönder</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="arama">
+  <div class="wrap two">
+    <div class="callw">
+      <div class="phone call" id="callPhone">
+        <div class="scr">
+          <span class="badge"><svg><use href="#i-lock"/></svg>Uçtan uca şifreli</span>
+          <div>
+            <div class="cav" id="cav"><span class="wave"></span><span class="wave"></span><span class="wave"></span><div class="av">A</div></div>
+            <h3>Asaf Mete</h3>
+            <span class="cst" id="cst">Aramak için yeşile dokun</span>
+          </div>
+          <div class="cbtns">
+            <div class="cb"><button id="cMute" aria-pressed="false" aria-label="Sessiz"><svg><use href="#i-mic"/></svg></button>Sessiz</div>
+            <div class="cb"><button class="go" id="cMain" aria-label="Ara"><svg><use href="#i-phone"/></svg></button><span id="cMainL">Ara</span></div>
+            <div class="cb"><button id="cSpk" aria-pressed="false" aria-label="Hoparlör"><svg><use href="#i-spk"/></svg></button>Hoparlör</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>Net sesli arama, birebir ya da grupla</h2>
+      <p class="lead">Kişine tek dokunuşla ulaş, grubunla aynı anda konuş. Arama geçmişinde gelen, giden ve cevapsız aramaları ve haftalık konuşma süreni gör.</p>
+      <ul class="ticks"><li>Birebir ve grup sesli arama</li><li>Uygulama kapalıyken de arama bildirimi</li><li>Arama geçmişi ve haftalık süre</li></ul>
+      <p class="small">Soldaki ekrandaki yeşil düğmeye dokun.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kilit">
+  <div class="wrap two">
+    <div>
+      <h2>Kilidi senden başkası açamaz</h2>
+      <p class="lead">Uygulamayı parmak izi, yüz tanıma ya da sana özel 8 haneli PIN ile kilitle. Yanlış denemelerde bekleme süresi uzar. Kilit ekranı uygulamada seçtiğin renge uyar.</p>
+      <ul class="ticks"><li>Parmak izi bozulursa PIN ile giriş</li><li>Hemen, 1 dakika ya da 5 dakika sonra kilitlenme</li><li>İstersen bildirimde mesaj metnini gizle</li></ul>
+      <p class="small">Dene: örnek PIN 2468 1357. Üç kez yanlış girersen bekleme başlar (burada kısaltıldı).</p>
+    </div>
+    <div class="callw">
+      <div class="phone lock">
+        <div class="scr">
+          <div class="lclock" id="lclock">12:30</div>
+          <div class="ldate" id="ldate"></div>
+          <div style="font-weight:600">PIN gir</div>
+          <div class="dots" id="dots"></div>
+          <div class="lmsg" id="lmsg"></div>
+          <div class="pad" id="pad"></div>
+          <div class="unl" id="unl"><div>Kilit açıldı<br><button id="relock">Yeniden kilitle</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tarz">
+  <div class="wrap two">
+    <div class="callw">
+      <div class="phone tone" id="tonePhone">
+        <div class="scr">
+          <div class="sb"><span>12:30</span><span>%84</span></div>
+          <div class="top"><div class="av" style="background:#6e5ce6">A</div><div><b>Aile</b><small>Sakine, Yiğit, Ceren, sen</small></div></div>
+          <div class="msgs">
+            <div class="m in"><b style="font-size:12px;color:#c2410c">Sakine</b><br>Yemek hazır!<i>13:40</i></div>
+            <div class="m in"><b style="font-size:12px;color:#0f766e">Yiğit</b><br>Geliyorum, 5 dakika<i>13:41</i></div>
+            <div class="m out">Ben de yoldayım<i>13:42 <span class="tk seen">✓✓</span></i></div>
+          </div>
+          <div class="cmp"><input disabled placeholder="Mesaj yaz" aria-label="Örnek giriş"><button disabled aria-label="Gönder"><svg><use href="#i-send"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>Senin tarzın</h2>
+      <p class="lead">Açık, gece ve koyu tema, renk seçenekleri, duvar kâğıtları, balon şekilleri, uygulama simgesi ve kilit ekranı. Bir renk seç, telefonda gör.</p>
+      <div class="sw" id="sw" role="group" aria-label="Renk"></div>
+      <div class="seg" id="seg" role="group" aria-label="Tema"><button data-m="light" aria-pressed="true">Açık</button><button data-m="night" aria-pressed="false">Gece</button><button data-m="dark" aria-pressed="false">Koyu</button></div>
+      <p class="small">Renkler örnektir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Gerisi de düşünüldü</h2>
+    <div class="grid">
+      <div class="card"><h3><svg><use href="#i-group"/></svg>Gruplar</h3><p>En fazla 10 kişilik gruplar; fotoğraf, yönetici, davetle katılım. Rehberinde olmayan üyelerin yalnızca adı görünür.</p></div>
+      <div class="card"><h3><svg><use href="#i-trash"/></svg>Anında imha</h3><p>Bir mesajı iki taraftan birden sil ya da mesajların ne kadar kalacağına sen karar ver.</p></div>
+      <div class="card"><h3><svg><use href="#i-shield"/></svg>Kalkan ve Sıfır İz</h3><p>Tek dokunuşla gelen akışı kilitle; tüm sohbetleri, grupları ve bağlantıları temizle.</p></div>
+      <div class="card"><h3><svg><use href="#i-bell"/></svg>Anlık bildirim</h3><p>Uygulama kapalıyken de haberin olur. Şifreli sohbetin önizlemesi telefonunda çözülür.</p></div>
+      <div class="card"><h3><svg><use href="#i-cam"/></svg>Ekran koruması</h3><p>Uygulama içinde ekran görüntüsü ve ekran kaydı engellidir.</p></div>
+      <div class="card"><h3><svg><use href="#i-key"/></svg>Tek dokunuşla giriş</h3><p>Google hesabınla gir. Hesabını ve tüm verilerini istediğin an uygulamadan sil.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="gizlilik">
+  <div class="wrap">
+    <h2>Gizlilik hakkında açık söz</h2>
+    <p class="lead">Neyi koruyup neyi koruyamadığımızı baştan söylüyoruz.</p>
+    <div class="honest">
+      <div><b>İçeriği yalnızca siz okursunuz</b><span>Sohbet ve grup mesajlarının içeriğini yalnızca sen ve karşındaki kişi okuyabilir.</span></div>
+      <div><b>İletim bilgisi sunucudan geçer</b><span>Mesajın kimden kime ve ne zaman gittiği Google Firebase ve gerçek zamanlı iletim hizmetlerinden geçer.</span></div>
+      <div><b>Eski sürümde kilit açık görünür</b><span>Karşındaki kişi eski bir sürüm kullanıyorsa şifreleme çalışmaz; başlıkta açık kilit görünür.</span></div>
+      <div><b>Başka cihazla fotoğraf</b><span>Şifreleme, karşındaki kişinin ekranı başka bir cihazla fotoğraflamasını engelleyemez.</span></div>
+      <div><b>Reklam ve analiz yok</b><span>Uygulamada reklam ve analiz aracı yoktur.</span></div>
+      <div><b>18 yaş ve üzeri</b><span>NullChat 18 yaş ve üzeri kullanıcılar içindir.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <h2>Konuşmaların sende kalsın</h2>
+    <p class="lead">NullChat'i indir, Google hesabınla tek dokunuşla gir, ilk şifreli mesajını gönder.</p>
+    <a class="get" href="https://play.google.com/store/apps/details?id=com.anonim.chat"><svg><use href="#i-play"/></svg>Google Play'den indir</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b style="color:#fff">NullChat</b>
+    <a href="gizlilik.html">Gizlilik Politikası</a>
+    <a href="kosullar.html">Kullanım Koşulları</a>
+    <a href="hesap-silme.html">Hesap ve Veri Silme</a>
+    <span class="r">Android için sohbet ve arama uygulaması</span>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* gerçek AES-GCM; tarayıcı izin vermezse rastgele bayt */
+const b64 = u => btoa(String.fromCharCode(...u));
+async function seal(text) {
+  try {
+    const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(text)));
+    return b64(iv) + '.' + b64(ct);
+  } catch (e) {
+    const r = new Uint8Array(12 + new TextEncoder().encode(text).length + 16);
+    crypto.getRandomValues(r);
+    return b64(r);
+  }
+}
+
+/* giriş telefonu */
+const box = $('#heroMsgs');
+function bubble(text, out, time) {
+  const el = document.createElement('div');
+  el.className = 'm ' + (out ? 'out' : 'in');
+  el.innerHTML = esc(text) + '<i>' + time + (out ? ' <span class="tk">✓</span>' : '') + '</i>';
+  box.appendChild(el);
+  while (box.children.length > 9) box.firstElementChild.remove();
+  return el;
+}
+function typing(on) {
+  const t = box.querySelector('.typing');
+  if (!on) { if (t) t.remove(); return; }
+  if (t) return;
+  const el = document.createElement('div');
+  el.className = 'typing'; el.innerHTML = '<span></span><span></span><span></span>';
+  box.appendChild(el);
+}
+async function deliver(el) {
+  const tk = el.querySelector('.tk');
+  await wait(600); tk.textContent = '✓✓';
+  await wait(900); tk.classList.add('seen');
+}
+const script = [
+  [0, 'Akşam görüşüyor muyuz?'],
+  [1, 'Evet, 8 gibi çıkarım'],
+  [0, 'Süper, ben de kahve alırım'],
+  [1, 'Yolda yazarım']
+];
+const replies = ['Tamamdır', 'Görüldü, birazdan dönerim', 'Haha, aynen öyle', 'Anlaştık'];
+let ri = 0, busy = false;
+async function sendMine(text) {
+  const el = bubble(text, true, now());
+  $('#heroWire').textContent = await seal(text);
+  deliver(el);
+  return el;
+}
+async function play() {
+  busy = true;
+  for (const [mine, text] of script) {
+    if (mine) await sendMine(text);
+    else { typing(true); await wait(calm ? 200 : 1300); typing(false); bubble(text, false, now()); }
+    await wait(calm ? 200 : 1400);
+  }
+  busy = false;
+}
+play();
+$('#heroForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('#heroIn').value.trim();
+  if (!v) return;
+  $('#heroIn').value = '';
+  await sendMine(v);
+  if (busy) return;
+  await wait(900); typing(true); await wait(1400); typing(false);
+  bubble(replies[ri++ % replies.length], false, now());
+});
+
+/* şifre hattı */
+let encSeq = 0;
+async function enc() {
+  const v = $('#encIn').value;
+  const n = ++encSeq;
+  const s = v ? await seal(v) : '';
+  if (n !== encSeq) return;
+  $('#encOut').textContent = s || '—';
+  $('#encBack').textContent = v;
+}
+$('#encIn').addEventListener('input', enc);
+enc();
+
+/* GhostChat */
+let life = 10;
+const gl = $('#glist');
+function ghost(text, me) {
+  const el = document.createElement('div');
+  el.className = 'gm' + (me ? ' me' : '');
+  const C = 2 * Math.PI * 8;
+  el.innerHTML = '<svg class="ring" viewBox="0 0 22 22"><circle class="bg" cx="11" cy="11" r="8"/><circle class="fg" cx="11" cy="11" r="8" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg><span>' + esc(text) + '</span>';
+  gl.appendChild(el);
+  const fg = el.querySelector('.fg'), t0 = Date.now(), ms = life * 1000;
+  const tick = () => {
+    if (!el.isConnected) return;
+    const p = Math.min(1, (Date.now() - t0) / ms);
+    fg.setAttribute('stroke-dashoffset', String(C * p));
+    if (p < 1) requestAnimationFrame(tick);
+    else { el.classList.add('gone'); setTimeout(() => el.remove(), 800); }
+  };
+  requestAnimationFrame(tick);
+}
+const gScript = ['Bu oda hiçbir yere kaydedilmiyor', 'Süre dolunca bu mesaj kaybolacak', 'Sen de yaz, izle'];
+gScript.forEach((t, i) => setTimeout(() => ghost(t, i === 1), 400 + i * 1200));
+document.querySelectorAll('.pill[data-t]').forEach(b => b.addEventListener('click', () => {
+  life = +b.dataset.t;
+  document.querySelectorAll('.pill[data-t]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
+$('#gform').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#gin').value.trim();
+  if (!v) return;
+  $('#gin').value = '';
+  ghost(v, true);
+});
+$('#gwipe').addEventListener('click', () => {
+  [...gl.children].forEach(el => el.classList.add('gone'));
+  setTimeout(() => { gl.innerHTML = ''; ghost('Uygulama kapandı: bellekte hiçbir şey kalmadı', false); }, 800);
+});
+
+/* arama */
+let cState = 'idle', cT = 0, cIv = 0, cTo = 0;
+const cav = $('#cav'), cst = $('#cst'), cMain = $('#cMain'), cMainL = $('#cMainL');
+function cSet(s) {
+  cState = s;
+  cav.classList.toggle('calling', s === 'ring');
+  const end = s !== 'idle';
+  cMain.className = end ? 'end' : 'go';
+  cMain.setAttribute('aria-label', end ? 'Bitir' : 'Ara');
+  cMainL.textContent = end ? 'Bitir' : 'Ara';
+}
+cMain.addEventListener('click', () => {
+  clearInterval(cIv); clearTimeout(cTo);
+  if (cState !== 'idle') { cSet('idle'); cst.textContent = 'Arama bitti · ' + fmt(cT); return; }
+  cSet('ring'); cst.textContent = 'Çalıyor…';
+  cTo = setTimeout(() => {
+    cSet('live'); cT = 0; cst.textContent = '00:00';
+    cIv = setInterval(() => { cT++; cst.textContent = fmt(cT); }, 1000);
+  }, 2600);
+});
+const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+['#cMute', '#cSpk'].forEach(id => $(id).addEventListener('click', e => {
+  const b = e.currentTarget; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+}));
+
+/* kilit */
+const PIN = '24681357', WAITS = [5, 10, 20];
+let pin = '', fails = 0, until = 0, wIv = 0;
+const dots = $('#dots'), lmsg = $('#lmsg'), pad = $('#pad');
+const drawDots = () => { dots.innerHTML = Array.from({ length: 8 }, (_, i) => '<span class="' + (i < pin.length ? 'on' : '') + '"></span>').join(''); };
+pad.innerHTML = ['1','2','3','4','5','6','7','8','9','fp','0','del'].map(k =>
+  k === 'fp' ? '<button class="fp" data-k="fp" aria-label="Parmak izi"><svg><use href="#i-finger"/></svg></button>' :
+  k === 'del' ? '<button class="del" data-k="del" aria-label="Sil">Sil</button>' :
+  '<button data-k="' + k + '">' + k + '</button>').join('');
+function locked(on) { pad.querySelectorAll('button').forEach(b => b.disabled = on); }
+function startWait() {
+  const n = WAITS[Math.min(fails - 3, WAITS.length - 1)];
+  until = Date.now() + n * 1000; locked(true);
+  clearInterval(wIv);
+  const upd = () => {
+    const left = Math.ceil((until - Date.now()) / 1000);
+    if (left <= 0) { clearInterval(wIv); locked(false); lmsg.textContent = 'Tekrar dene'; return; }
+    lmsg.textContent = 'Çok fazla deneme. ' + left + ' sn bekle';
+  };
+  upd(); wIv = setInterval(upd, 250);
+}
+function unlock() { $('#unl').classList.add('show'); fails = 0; lmsg.textContent = ''; }
+pad.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const k = b.dataset.k;
+  if (k === 'fp') { lmsg.textContent = 'Parmak izi okunuyor…'; setTimeout(() => { pin = ''; drawDots(); unlock(); }, 900); return; }
+  if (k === 'del') { pin = pin.slice(0, -1); drawDots(); return; }
+  if (pin.length >= 8) return;
+  pin += k; drawDots();
+  if (pin.length < 8) return;
+  setTimeout(() => {
+    if (pin === PIN) { pin = ''; drawDots(); unlock(); return; }
+    fails++; pin = ''; drawDots();
+    dots.classList.remove('bad'); void dots.offsetWidth; dots.classList.add('bad');
+    if (fails >= 3) startWait(); else lmsg.textContent = 'Yanlış PIN. ' + (3 - fails) + ' deneme kaldı';
+  }, 150);
+});
+$('#relock').addEventListener('click', () => $('#unl').classList.remove('show'));
+drawDots();
+const d = new Date();
+$('#lclock').textContent = now();
+$('#ldate').textContent = d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+/* renk ve tema */
+const COLORS = [['Yeşil','#12805c','#d3f5dd'],['Mavi','#1f5fd6','#dbe7ff'],['Mor','#6d4ad8','#e7e0ff'],['Pembe','#c63d7f','#fbdcea'],['Turuncu','#d46a12','#ffe6cc'],['Kırmızı','#c0352b','#fddad6'],['Turkuaz','#0f8a94','#d2f3f5']];
+const MODES = { light: ['#e9efe9', '#ffffff', '#111b21'], night: ['#16202b', '#202c39', '#e8eefc'], dark: ['#000000', '#1a1a1a', '#e8eefc'] };
+let col = 0, mode = 'light';
+const tp = $('#tonePhone');
+function tone() {
+  const [, c, b] = COLORS[col], [w, inBg, ink] = MODES[mode];
+  tp.style.setProperty('--pc', c);
+  tp.style.setProperty('--wall', w);
+  tp.style.setProperty('--pb', mode === 'light' ? b : c);
+  tp.querySelectorAll('.m.in').forEach(m => { m.style.background = inBg; m.style.color = ink; });
+  tp.querySelectorAll('.m.out').forEach(m => { m.style.color = mode === 'light' ? '#111b21' : '#fff'; });
+  tp.querySelectorAll('.m i').forEach(i => { i.style.color = mode === 'light' ? '#667781' : 'rgba(255,255,255,.7)'; });
+  tp.querySelector('.cmp input').style.background = inBg;
+}
+$('#sw').innerHTML = COLORS.map(([n, c], i) => '<button aria-label="' + n + '" aria-pressed="' + (i === 0) + '" data-i="' + i + '" style="background:' + c + '"></button>').join('');
+$('#sw').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  col = +b.dataset.i;
+  $('#sw').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  tone();
+});
+$('#seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mode = b.dataset.m;
+  $('#seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  tone();
+});
+tone();
+}
+</script>
+</body>
+</html>
