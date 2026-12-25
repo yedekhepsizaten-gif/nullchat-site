@@ -18,125 +18,420 @@ ul { padding-left: 22px; }
 li { margin: 6px 0; }
 hr { border: none; border-top: 1px solid #e2e8f0; margin: 40px 0; }
 .nav a { margin-right: 14px; font-size: 14px; }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.box h2 { margin-top: 4px; }
+ol { padding-left: 22px; }
+body { overflow-wrap: break-word; }
+@media (prefers-color-scheme: dark) { a { color: #25d366; } .muted { color: #8696a0; } hr { border-color: #233138; } }
 </style>
 </head>
 <body>
 <main>
 <p class="nav"><a href="kosullar.html">Kullanım Koşulları</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="hesap-silme.html">Hesap ve Veri Silme</a></p>
+<p class="muted"><a href="#english">English version below</a></p>
 <h1>NullChat Gizlilik Politikası</h1>
-<p class="muted">Son güncelleme: 24 Aralık 2026 · <a href="#english">English version below</a></p>
+<p class="muted">Uygulama: NullChat (<code>com.anonim.chat</code>) · Son güncelleme: 25 Aralık 2026</p>
 
-<p>Bu politika, NullChat Android uygulamasının (paket adı: <code>com.anonim.chat</code>) hangi verileri işlediğini, neden işlediğini ve bu veriler üzerindeki haklarını açıklar. Uygulamanın geliştiricisine <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a> adresinden ulaşabilirsin.</p>
-
-<h2>1. Hangi verileri işliyoruz?</h2>
+<div class="box">
+<h2>Kısaca</h2>
 <ul>
-<li><b>Google hesabı bilgileri:</b> Google ile giriş yaptığında Google'ın verdiği giriş kanıtı (içinde adın, e-posta adresin ve profil fotoğrafının adresi bulunur) o anda kendi sunucu işlevimizde doğrulanır. Sunucumuz bunları <b>kaydetmez</b>; yerine Google hesabından üretilen, geri çevrilmesi çok zor bir kod ve NullChat numaran saklanır. E-posta adresini yalnızca telefonun hatırlar.</li>
-<li><b>Profil bilgileri:</b> Görünen adın, takma adın, "hakkında" yazın, profil fotoğrafın ve (eklediysen) telefon numaran telefonunda <b>şifrelenir</b>; bulutta (Google Firebase, Cloud Firestore) yalnızca şifreli hâlde durur. Bunları yalnızca arkadaşların açabilir; <b>uygulamanın sahibi de okuyamaz</b>. Kullanıcı adının kendisi yazılmaz; arkadaşların seni bulabilsin diye ondan üretilen, geri çevrilmesi zor bir kod saklanır. Şifresiz duran bilgiler şunlardır: NullChat numaran, hesap kodun, açık şifreleme anahtarın, mesaj kutunun rastgele kodu, bildirim adresin ve bunların son değişme zamanı. Numaranı bilen bir NullChat kullanıcısı, sana ulaşabilmek için bu teknik bilgileri okuyabilir.</li>
-<li><b>Arkadaşlık istekleri ve kişi listesi:</b> Arkadaşlık istekleri mesajlar gibi şifreli paket olarak gider. Kişi listen bulutta, yalnızca senin telefonundaki anahtarla açılan <b>şifreli bir yedek</b> olarak saklanır; kimlerle arkadaş olduğunu biz göremeyiz. Telefonunda ekran kilidi ve Android yedeği açıksa bu anahtar Google'ın uçtan uca şifreli cihaz yedeğine de konur, böylece yeni telefonda listen geri gelir. Yedek yoksa liste yeni telefonda açılamaz.</li>
-<li><b>Mesajlar:</b> Normal sohbet ve grup mesajları cihazında <b>uçtan uca şifrelenerek</b> gönderilir. Sunucudan, içeriği de göndereni de görünmeyen kapalı paketler hâlinde geçer ve teslim edildikten sonra silinir. Sunucu yalnızca paketin hangi hesaba ait olduğunu, boyutunu ve zamanını görebilir; ağ hizmetleri ayrıca bağlantının IP adresini teknik olarak görür. Mesajların şifresiz gönderilmez: karşındaki kişi uygulamayı henüz güncellemediyse mesajın telefonunda bekler, güncelleyince gider. Mesaj geçmişin yalnızca cihazında tutulur; bunun bir kısmı (örneğin bildirimde görünen son mesajlar) cihazında ayrıca şifrelenmez. <b>GhostChat</b> mesajları yalnızca cihazların belleğinde (RAM) tutulur, diske ve veritabanına yazılmaz.</li>
-<li><b>Gruplar:</b> Bir grup kurduğunda veya gruba katıldığında grubun adı, üyelerin kullanıcı kimlikleri ve görünen adları, yönetici/üye bilgisi ve grup fotoğrafı, grup üyelerinin cihazlarına aynı şekilde iletilir. Gruba katılmak için her kişiye ayrı davet gider; davet tek kullanımlıktır. Grup adı ve üye listesi (grup fotoğrafı ve mesajlar hariç) bulutta yalnızca senin açabildiğin şifreli kaydında yedeklenir; grup mesajları ve fotoğrafları normal mesajlar gibi yalnızca cihazlarda saklanır. Gruptan ayrılırsan ya da çıkarılırsan grup listenden kalkar; mesajların yalnızca cihazında saklanmaya devam eder ve gruba tekrar katılırsan kaldığın yerden görünür. Bu mesajlar hesabını silince ya da Sıfır İz / sohbet belleğini temizleme ile silinir.</li>
-<li><b>Fotoğraf, GIF ve çıkartmalar:</b> Normal sohbette sen çekerek veya galeriden seçerek gönderdiğin tek fotoğraf (cihazında küçültülür) ile Google klavyeden (GIF/çıkartma) gönderdiğin görseller, mesaj gibi şifrelenerek ve teslim edilebilmesi için kısa süreliğine sunucudan (Cloud Firestore) geçer ve teslim edildikten sonra sunucudan silinir. Görsel, mesaj geçmişin gibi cihazında yerel olarak saklanır. GhostChat'te fotoğraf, GIF ve çıkartma gönderilmez.</li>
-<li><b>Bildirim bilgileri:</b> Anlık bildirim gönderebilmek için cihazına ait bir bildirim adresi (FCM token) bulutta saklanır. Bildirim hizmetleri (Cloudflare, Google) yalnızca bu adresi, bildirimin arama olup olmadığını ve <b>şifreli</b> bir paket görür. Gönderenin adı ve mesaj metni bu paketin içindedir, yalnızca telefonunda açılır.</li>
-<li><b>Şifreleme anahtarı:</b> Uçtan uca şifreleme için cihazında bir anahtar çifti oluşturulur. Yalnızca <b>açık anahtar</b> hesabına bağlı olarak bulutta saklanır (arkadaşların sana şifreli mesaj gönderebilsin diye); <b>gizli anahtar</b> cihazından çıkmaz ve buluta gönderilmez.</li>
-<li><b>Sesli arama:</b> Bir arkadaşını veya grubunu aradığında ya da gelen aramayı cevapladığında mikrofon açılır. Konuşmalar <b>kaydedilmez ve saklanmaz</b>. Aramanın kurulması için gereken kısa teknik bilgiler (arama teklifi, cevabı ve bitiş bilgisi) mesajlar gibi şifrelenerek, teslim edilebilmesi için kısa süreliğine sunucu ve gerçek zamanlı iletim hizmetlerinden geçer. Ses telefonlar arasında şifreli akar (grup aramasında her katılımcı, diğer katılımcılarla ayrı ayrı bağlanır; en fazla 10 kişi) ve aktarma (TURN) sunucusu (ExpressTURN) üzerinden geçer; bu sunucu sesi çözemez, yalnızca bağlantının kurulması için IP adresini teknik olarak görür. Böylece karşındaki kişi normalde IP adresini görmez. İstisna: aktarma sunucusuna ulaşılamazsa ya da onun üzerinden bağlantı kurulamazsa, arama kopmasın diye o arama telefonlar arasında doğrudan bağlantıyla denenir (bağlantı adresini bulmak için Google'ın STUN sunucusu kullanılır); bu durumda o aramada IP adresin karşı tarafa görünebilir. Ses yine uçtan uca şifrelidir. Grup aramasında katıldın, ayrıldın veya reddettin bilgisi de aynı şekilde şifrelenerek grup üyelerine iletilir. Arama geçmişi (kim kimi aradı, ne kadar sürdü) sunucuda tutulmaz. Arama bildirimi de şifreli gider; bildirim hizmetleri arayanın adını göremez.</li>
-<li><b>Sesli mesaj:</b> Normal sohbette veya grupta mikrofon düğmesine basıp sesli mesaj kaydettiğinde mikrofon yalnızca kayıt sürerken açılır; göndermeden iptal edersen kayıt hiçbir yere gönderilmez. Gönderdiğin sesli mesaj (cihazında sıkıştırılan ses kaydı, süresi ve ses dalgası görünümü) mesaj gibi şifrelenerek ve teslim edilebilmesi için kısa süreliğine sunucudan (Cloud Firestore) geçer, teslim edildikten sonra sunucudan silinir; mesaj geçmişin gibi yalnızca cihazlarda saklanır. GhostChat'te sesli mesaj gönderilmez.</li>
-<li><b>Engellenenler ve şikayetler:</b> Engellediğin kişilerin listesi bulutta yalnızca senin açabildiğin şifreli kaydında saklanır. Engellenen numara için ayrıca, kimin engellediğini <b>belirtmeyen</b> bir işaret tutulur. Bir kullanıcıyı şikayet ettiğinde şikayet edilen kişinin kullanıcı kimliği, seçtiğin sebep, yazdığın açıklama (zorunludur), şikayetin yapıldığı yer (sohbet, grup veya profil) ve zamanı sunucuya kaydedilir. Senin adın ve kullanıcı kimliğin yazılmaz; yerine senden üretilen kısa bir kod konur. Şikayet ekranında kapatmazsan o sohbetteki son mesajlar da (en fazla 51 mesaj, iki tarafın yazdıkları) şikayete <b>eklenir</b>. Göndermeden önce hepsini görebilirsin; adlar, e-posta adresleri, uzun numaralar, fotoğraflar ve sesler gönderilmez. Bu kayıtları yalnızca uygulamanın sahibi, şikayeti incelemek için okur. Engel ve şikayetler hesap silinip yeniden açılsa da geçerli kalsın diye, engellenen ya da şikayet edilen kişinin Google hesabından üretilen, geri çevrilmesi çok zor kod ve kullanıcı kimliği hesap silinse de saklanır; adı ve e-posta adresi bu kayda yazılmaz.</li>
+<li>Mesajların, fotoğrafların, videoların ve seslerin <b>uçtan uca şifrelidir</b>. İçeriklerini biz okuyamayız.</li>
+<li>Adın, telefon numaran, kişi listen ve grupların bulutta <b>yalnızca şifreli</b> durur.</li>
+<li>Bazı teknik bilgileri görebiliriz: NullChat numaran, rastgele kodlar, paketlerin boyutu ve zamanı.</li>
+<li>Tek istisna <b>şikayettir</b>: birini şikayet ederken eklediğin mesajları okuruz.</li>
+<li>Reklam ve istatistik aracı yoktur. Verilerini satmayız.</li>
+<li>Hesabını istediğin an uygulamanın içinden silebilirsin.</li>
 </ul>
-<p>NullChat; konumunu, rehberini, reklam kimliğini <b>toplamaz</b>. <b>Mikrofon:</b> yalnızca sen sesli arama başlattığında veya cevapladığında ya da sesli mesaj kaydettiğin sürece kullanılır; arka planda dinlemez. Aramalar kaydedilmez; yalnızca senin kaydedip gönderdiğin sesli mesajlar saklanır. <b>Kamera:</b> kamera iznini yalnızca sen sohbette fotoğraf düğmesinden "Kamera"ya basıp fotoğraf çektiğinde kullanırız; kamera arka planda çalışmaz ve çektiğin fotoğraf sen onaylayınca gönderilir. <b>Galeri:</b> uygulama galerine erişmez; yalnızca senin sistem seçicisinden seçtiğin tek fotoğraf paylaşılır. Uygulamada reklam ve analiz (istatistik) aracı <b>yoktur</b>. Verilerini satmayız.</p>
+</div>
 
-<h2>2. Verileri neden kullanıyoruz?</h2>
-<p>Yalnızca uygulamanın çalışması için: giriş yapmanı sağlamak, arkadaşlarını bulmak, mesajları ve bildirimleri iletmek ve hesabını yönetmek. Verilerin reklam veya profilleme amacıyla kullanılmaz.</p>
+<h2>1. Biz kimiz?</h2>
+<p>Bu politika, NullChat Android uygulaması (<code>com.anonim.chat</code>) için geçerlidir. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) bakımından <b>veri sorumlusu, uygulamanın geliştiricisidir</b>. Geliştiricinin adı, NullChat'in Google Play sayfasında yazar.</p>
+<p>Bütün soruların ve taleplerin için: <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a></p>
 
-<h2>3. Kullandığımız hizmetler (üçüncü taraflar)</h2>
+<h2>2. Hangi verileri işliyoruz?</h2>
+
+<h3>Giriş ve hesap</h3>
 <ul>
-<li><b>Google Firebase</b> (Google Sign-In, Firebase Authentication, Cloud Firestore, Firebase Cloud Messaging): giriş, şifreli hesap kaydı ve anlık bildirim.</li>
-<li><b>Cloudflare Workers:</b> girişi doğrulayan, şifreli bildirimleri Google'a ileten, arama sunucusu bilgisini veren ve hesap silmeyi yürüten küçük sunucu işlevimiz. Bu istekleri biz kaydetmeyiz.</li>
-<li><b>Herkese açık MQTT aracıları (HiveMQ, EMQX):</b> şifreli mesaj paketlerinin gerçek zamanlı iletimi için kullanılan aracı sunucular. Paketler, üzerinde adın ya da numaran yazmayan rastgele bir kutu koduna gider.</li>
-<li><b>Google Play Faturalandırma:</b> Ayarlar'daki isteğe bağlı "Destek ol" ödemeleri yalnızca Google Play üzerinden alınır. Kart ve ödeme bilgilerini Google işler; NullChat bunları görmez ve sunucusuna kaydetmez. Destek olup olmadığın yalnızca telefonunda tutulur.</li>
-<li><b>ExpressTURN (TURN):</b> sesli aramalarda (grup aramaları dâhil) şifreli sesi telefonlar arasında aktaran sunucu. Sesi çözemez; yalnızca şifreli paketleri iletir.</li>
-<li><b>Google bağlantı kontrolü:</b> internetin gerçekten çalışıp çalışmadığını anlamak için uygulama, Google'ın herkese açık küçük kontrol adreslerine (<code>connectivitycheck.gstatic.com</code>, <code>www.google.com</code>) içeriksiz bir istek gönderir. Mesaj, hesap veya kişi bilgisi gönderilmez; Google bu isteği IP adresinle görebilir.</li>
-</ul>
-<p>Bu hizmetler kendi gizlilik politikalarına tabidir.</p>
-
-<h2>4. Güvenlik</h2>
-<p><b>Veri tabanımıza giriş yapmadan ulaşılamaz; giriş yapan kişi de kendi kaydı ve kendisine gelen paketler dışında yalnızca 1. bölümde sayılan teknik bilgileri görebilir.</b> Adın, kişi listen, grupların ve mesajların telefonunda şifrelendiği için veri tabanına bakabilen uygulama sahibi de bunları okuyamaz. Tüm sunucu bağlantıları şifreli (TLS/HTTPS/WSS) kanallar üzerinden yapılır. Normal sohbet ve grup mesajları ayrıca <b>uçtan uca şifrelenir</b> (ECDH P-256 anahtar anlaşması ve AES-256-GCM); gizli anahtar yalnızca cihazında durur. Uygulamayı silip yeniden kurarsan veya cihaz değiştirirsen yeni bir anahtar oluşur; bu durumda karşı tarafa "güvenlik kodu değişti" uyarısı düşer ve o kişi yeni kodu onaylayana kadar mesajları sana gönderilmez. Kişi bilgisi ekranındaki <b>güvenlik kodunu</b> karşındaki kişiyle karşılaştırarak şifrelemenin doğruluğunu kontrol edebilirsin. Hesabını aynı anda tek cihazda kullanmanı öneririz. Şifreleme; ekran görüntüsü, karşı tarafın mesajı kopyalaması veya telefonuna erişimi olan birine karşı koruma sağlamaz. GhostChat odalarında mesajlar ayrıca ECDH anahtar değişimiyle cihazlar arasında şifrelenir. <b>Sesli aramalar</b> telefonlar arasında şifreli (DTLS-SRTP) akar; arama kurulum bilgileri mesajlarla aynı uçtan uca şifreli yoldan gider. Karşı taraf aramayı kendi cihazında kaydedebilir. Hiçbir sistem tamamen risksiz değildir.</p>
-
-<h2>5. Saklama ve silme</h2>
-<ul>
-<li>Teslim edilen mesaj paketleri sunucudan silinir. GhostChat mesajları cihaz belleğinden uygulama kapanınca veya silince yok olur.</li>
-<li>Şifreli hesap kaydın, bildirim adresin ve teknik bilgilerin hesabın var olduğu sürece saklanır.</li>
-<li>Uygulamanın 1.26.23 öncesi sürümlerinde profil ve kişi listesi bulutta şifresiz tutuluyordu. Uygulamayı güncelleyip giriş yaptığında bu eski kayıt şifrelenir ve şifresiz hâli silinir.</li>
-<li>Hesabını sildiğinde sana ait bütün veriler silinir. Tek istisna: biri seni engellediyse ya da şikayet ettiyse kullanıcı kimliğin, hesabından üretilen kod ve hakkındaki şikayet kayıtları, kötüye kullanımı önlemek ve yasal yükümlülükleri yerine getirmek için gerekli olduğu sürece saklanır. Engellenmediysen ve şikayet edilmediysen hiçbir şey kalmaz.</li>
-<li><b>Hesabını silmek için:</b> uygulamada <i>Ayarlar → Hesabı Yönet → Hesabı Sil</i>. Ayrıntılar için <a href="hesap-silme.html">Hesap ve Veri Silme</a> sayfasına bak. Uygulamaya erişimin yoksa <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a> adresine yazarak silme talebi gönderebilirsin; talepte NullChat numaranı belirt.</li>
+<li>Giriş, Google hesabınla yapılır. Google bize bir giriş kanıtı verir; içinde adın, e-posta adresin ve profil fotoğrafının adresi bulunur. Sunucumuz bunu o anda doğrular ve <b>kaydetmez</b>.</li>
+<li>Bunların yerine, Google hesabından tek yönlü üretilen bir <b>hesap kodu</b> ve 8 haneli <b>NullChat numaran</b> saklanır. Google Firebase ayrıca bu hesap kodunun oluşturulma ve son giriş zamanını tutar.</li>
+<li>E-posta adresin yalnızca telefonunda durur.</li>
 </ul>
 
-<h2>6. Çocuklar</h2>
-<p>NullChat 18 yaşından küçüklere yönelik değildir ve bilerek 18 yaş altı kişilerin verisini toplamaz. Bir çocuğun hesap açtığını fark edersen bize yaz, hesabı sileriz.</p>
+<h3>Profilin</h3>
+<ul>
+<li>Kayıt olurken ad, kullanıcı adı ve telefon numarası istenir. Telefon numarasına SMS gönderilmez. Numarayı sonradan Profil ekranından silebilirsin.</li>
+<li>Takma ad, "Hakkında" yazısı ve profil fotoğrafı isteğe bağlıdır. İlk fotoğrafın, Google hesabındaki fotoğraftır. Değiştirmediğin sürece arkadaşlarının telefonu bu fotoğrafı doğrudan Google'dan indirir.</li>
+<li>Bu bilgiler telefonunda <b>şifrelenir</b> ve buluta öyle gider. Yalnızca arkadaşların ve arkadaşlık isteği gönderdiğin kişiler açabilir; <b>telefon numaran da buna dahildir</b>. Birini arkadaşlıktan çıkarınca profil anahtarın yenilenir.</li>
+<li>Kullanıcı adının kendisi değil, ondan üretilen bir kod saklanır. Bu, arkadaşların seni bulabilsin diyedir. Kod doğrudan geri çevrilemez ama birisi tahmin ettiği bir adı deneyip o adın kime ait olduğunu bulabilir.</li>
+</ul>
 
-<h2>7. Haklarınız (KVKK dahil)</h2>
-<p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu, uygulamanın geliştiricisidir. Verilerine erişme, düzeltme, silinmesini veya işlenmesine itiraz etmeyi isteme hakkın vardır. Bunun için uygulama içi ayarları kullanabilir veya <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a> adresine yazabilirsin.</p>
+<h3>Kişiler ve gruplar</h3>
+<ul>
+<li>Kişi listen, grup adların, grup üyeleri ve engellediklerin bulutta <b>yalnızca senin anahtarınla açılan</b> şifreli bir kayıtta durur.</li>
+<li>Telefonunda ekran kilidi ve Android yedeği açıksa bu anahtar Google'ın uçtan uca şifreli yedeğine de konur. Böylece yeni telefonda listen geri gelir. Yedek yoksa liste yeni telefonda açılamaz.</li>
+<li>Bir gruba katıldığında üyeler adını (ya da takma adını), NullChat numaranı ve gruptaki rolünü alır. Grup fotoğrafı üyeden üyeye şifreli gider.</li>
+</ul>
 
-<h2>8. Değişiklikler</h2>
-<p>Bu politika güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır ve yukarıdaki tarih değişir. Uygulamayı kullanman <a href="kosullar.html">Kullanım Koşulları</a>'nı da kabul ettiğin anlamına gelir.</p>
+<h3>Mesajlar, fotoğraflar, videolar, sesler</h3>
+<ul>
+<li>Hepsi telefonunda şifrelenir ve yalnızca alıcının telefonunda açılır. Sunucudan kapalı bir paket olarak geçer. Pakette <b>gönderen yazmaz</b>.</li>
+<li>Sunucuda paketin kime ait olduğu (hesap kodu), boyutu ve zamanı görünür.</li>
+<li>Paket, alıcının telefonu onu aldıktan sonra sunucudan silinir.</li>
+<li>Bir kişinin güvenlik kodu değişirse sen onaylayana kadar ona mesaj gitmez. Şifreli gönderim mümkün değilse mesaj şifresiz gitmez, telefonunda bekler.</li>
+<li><b>Tek bakımlık ve süreli fotoğraf</b> alıcının telefonunda açılınca silinir. Gönderende de kalmaz.</li>
+</ul>
 
-<h2>9. İletişim</h2>
+<h3>GhostChat</h3>
+<p>GhostChat yazıları yalnızca iki telefonun geçici belleğinde (RAM) durur. Diske ve veri tabanına yazılmaz. Telefonlar arasında şifreli olarak, gerçek zamanlı iletim hizmetlerinden geçer. GhostChat'te fotoğraf, video ve ses gönderilmez.</p>
+
+<h3>Sesli aramalar</h3>
+<ul>
+<li>Konuşmaları <b>kaydetmeyiz ve dinleyemeyiz</b>. Ses telefonlar arasında şifreli akar.</li>
+<li>Ses normalde ExpressTURN adlı bir aktarma sunucusundan geçer. Bu sunucu sesi çözemez, bağlantı için IP adresini görür. Böylece karşı taraf IP adresini görmez.</li>
+<li><b>İstisna:</b> bire bir aramada aktarma sunucusundan bağlantı kurulamazsa, arama kopmasın diye doğrudan bağlantı da denenir. O zaman <b>IP adresin karşı tarafa görünebilir</b>. Bu denemede Google'ın STUN sunucusu da IP adresini görür. Grup aramalarında her zaman aktarma sunucusu kullanılır.</li>
+<li>Arama geçmişin yalnızca telefonunda durur.</li>
+</ul>
+
+<h3>Bildirimler</h3>
+<ul>
+<li>Telefonunun bildirim adresi (FCM kodu) sunucuda saklanır. Google ayrıca uygulamanın kurulumuna bir kimlik verir.</li>
+<li>Bildirim sunucumuzdan ve Google'dan <b>şifreli bir paket</b> olarak geçer. Gönderenin adı ve mesaj yalnızca telefonunda açılır. Google yalnızca bildirimin gideceği telefonu ve bunun bir arama olup olmadığını görür.</li>
+<li>Sunucumuz, bildirimi isteyen hesabı ve bildirimin gideceği adresi o an teknik olarak görür. Bunları <b>kaydetmeyiz</b>.</li>
+<li>Bildirimde mesaj metnini ayarlardan kapatabilirsin.</li>
+</ul>
+
+<h3>GIF ve çıkartma araması</h3>
+<p>GIF sekmesi <b>KLIPY</b> adlı hizmeti kullanır. İlk kullanımda senden onay istenir; onaylamazsan KLIPY'ye bağlanılmaz. Onaylarsan KLIPY; IP adresini, aradığın kelimeyi ve bu kuruluma özel rastgele bir numarayı görür. Mesajların, adın ve NullChat numaran KLIPY'ye gitmez. Seçtiğin GIF karşı tarafa şifreli gider, karşı taraf KLIPY'ye bağlanmaz.</p>
+
+<h3>Şikayet ve engelleme</h3>
+<ul>
+<li>Bir şikayette şunlar sunucuya <b>okunabilir</b> olarak kaydedilir: şikayet edilen kişinin NullChat numarası, seçtiğin sebep, yazdığın açıklama, şikayetin yapıldığı yer ve zamanı.</li>
+<li>"Son konuşmayı ekle" seçeneği açık gelir. Açık bırakırsan <b>iki tarafın</b> son mesajları da (en fazla 51) eklenir. Göndermeden önce hepsini görebilir, istemezsen kapatabilirsin.</li>
+<li>Fotoğraf, video ve ses gitmez; yerlerine "[Fotoğraf]" gibi bir yazı konur. E-posta adresleri ve uzun numaralar gizlenir. Mesajın <b>içine yazılmış adlar ve başka bilgiler gizlenmez</b>. Sohbette telefonundan sildiğin mesajların yeri ve zamanı da belli olur.</li>
+<li>Şikayete adın ve numaran yazılmaz. Yerine senden üretilen kısa bir kod konur. Karşı tarafa bu kod gösterilmez ama hesabın dururken kodun sana ait olduğu teknik olarak bulunabilir.</li>
+<li>Bu kayıtları yalnızca uygulamanın sahibi, şikayeti incelemek için okur.</li>
+<li>Birini engellediğinde numarasına "engellendi" işareti konur. Kimin engellediği yazılmaz. Engeli sonradan kaldırsan da bu işaret durur.</li>
+</ul>
+
+<h3>Yalnızca telefonunda duranlar</h3>
+<ul>
+<li>Mesaj geçmişin ve gönderilen dosyalar telefonunda şifreli saklanır.</li>
+<li>Bildirimdeki son mesaj satırları, kişi ve grup adları ile arama geçmişi uygulamanın kendi alanında durur; bunlar ayrıca şifrelenmez. Başka uygulamalar bu alana erişemez.</li>
+<li>Bildirimler ve sohbet kısayolları için kişi adı ve resmi, telefonunun Android sistemine verilir.</li>
+<li>Uygulama kilidi PIN'inin kendisi değil, ondan üretilen kod saklanır. Parmak izin ya da yüzün <b>bize gelmez</b>; Android yalnızca "doğru" ya da "yanlış" der.</li>
+<li>Uygulama çökerse kısa bir teknik not telefonunda tutulur ve bize gönderilmez. Telefonunda Google'ın kullanım ve tanılama paylaşımı açıksa Google, kişi ve mesaj içermeyen çökme raporlarını Google Play üzerinden bize gösterebilir.</li>
+</ul>
+
+<h2>3. Uygulamanın sahibi neyi görebilir?</h2>
+<p><b>Görebilir:</b></p>
+<ul>
+<li>NullChat numaralarını, hesap kodlarını, kullanıcı adı kodlarını ve bunların eşleşmesini</li>
+<li>Açık şifreleme anahtarını, mesaj kutusu kodunu ve bildirim adresini</li>
+<li>Şifreli kayıtların ve bekleyen paketlerin sayısını, boyutunu ve zamanını</li>
+<li>Bir numaranın engellendiğini (kimin engellediğini değil) ve gelen şikayetleri</li>
+</ul>
+<p><b>Göremez:</b></p>
+<ul>
+<li>Mesajlarını, fotoğraflarını, seslerini ve aramalarını (şikayete eklenen yazılar hariç)</li>
+<li>Adını, telefon numaranı, profilini, kişi listeni ve gruplarını</li>
+<li>E-posta adresini (bize kendin yazmadıysan)</li>
+</ul>
+<p>Numaranı bilen bir NullChat kullanıcısının uygulaması da sana ulaşabilmek için açık anahtarını, mesaj kutusu kodunu ve bildirim adresini okuyabilir.</p>
+
+<h2>4. İzinler ne için?</h2>
+<ul>
+<li><b>Mikrofon:</b> yalnızca sesli aramada ve sesli mesaj kaydederken.</li>
+<li><b>Kamera:</b> yalnızca sen sohbette fotoğraf ya da video çekmek istediğinde.</li>
+<li><b>Fotoğraflar:</b> galerine genel erişim istemeyiz. Yalnızca senin seçtiğin fotoğraf ve videoları alırız.</li>
+<li><b>Depolama (Android 9 ve altı):</b> yalnızca "Galeriye kaydet" dediğinde.</li>
+<li><b>Bildirimler:</b> mesaj, istek ve aramaları haber vermek için.</li>
+<li><b>Telefon durumu:</b> başka bir telefon görüşmesinde olup olmadığını ve şebeke gücünü anlamak için. Numaranı ve arama kayıtlarını okumayız. Vermezsen de aramalar çalışır.</li>
+<li><b>Parmak izi / yüz:</b> yalnızca uygulama kilidini açtıysan.</li>
+<li><b>Arka planda çalışma ve açılışta başlama:</b> uygulama kapalıyken mesaj ve arama gelebilsin diye.</li>
+</ul>
+<p>İzinleri telefonunun ayarlarından istediğin zaman geri alabilirsin.</p>
+<p><b>Toplamadıklarımız:</b> konumun, telefon rehberin, reklam kimliğin, SMS'lerin ve uygulamayı nasıl kullandığına dair istatistikler.</p>
+
+<h2>5. Neden ve hangi hukuki sebeple?</h2>
+<ul>
+<li><b>Hizmeti verebilmek için</b> (sözleşmenin kurulması ve yerine getirilmesi; KVKK m. 5/2-c, GDPR m. 6/1-b): giriş, profil, kişiler, mesaj, arama ve bildirim iletimi, hesap silme.</li>
+<li><b>Kullanıcıları ve hizmeti korumak için</b> (meşru menfaat; KVKK m. 5/2-f, GDPR m. 6/1-f): şikayetleri incelemek, engelleri ve kapatılan hesapları geçerli tutmak, aşırı istekleri sınırlamak.</li>
+<li><b>Yasal yükümlülükler ve hakların korunması için</b> (KVKK m. 5/2-ç ve 5/2-e, GDPR m. 6/1-c ve 6/1-f): yetkili makamların hukuka uygun taleplerine cevap vermek, bir hakkı kullanmak ya da savunmak.</li>
+<li><b>Onayınla</b> (KVKK m. 5/1, GDPR m. 6/1-a): KLIPY araması ile kamera, mikrofon gibi telefon izinleri.</li>
+</ul>
+<p>Verilerini reklam ya da profil çıkarma için kullanmayız. Hakkında tamamen otomatik bir karar verilmez; şikayetlere bir insan bakar.</p>
+
+<h2>6. Kullandığımız hizmetler ve yurt dışına aktarım</h2>
+<ul>
+<li><b>Google Firebase ve Google girişi:</b> giriş doğrulama, şifreli kayıtlar, yoldaki paketler, bildirimler.</li>
+<li><b>Cloudflare:</b> girişi doğrulayan, bildirimi ileten ve hesap silmeyi yürüten küçük sunucumuz burada çalışır. İstekleri kaydetmeyiz. Çok sık giriş denemelerini durdurmak için IP adresin kısa süre yalnızca bellekte tutulur.</li>
+<li><b>HiveMQ ve EMQX:</b> herkese açık gerçek zamanlı iletim sunucularıdır. Yalnızca şifreli paketleri, rastgele kutu kodunu ve IP adresini görürler. Bu iki hizmetle özel bir sözleşmemiz yoktur; bu yüzden oraya okunabilir hiçbir içerik göndermeyiz.</li>
+<li><b>ExpressTURN:</b> aramalarda şifreli sesi aktarır.</li>
+<li><b>KLIPY:</b> yalnızca onaylarsan GIF ve çıkartma araması.</li>
+<li><b>Google Play:</b> uygulamanın dağıtımı. "Destek ol" ödemeleri şu an kapalıdır. Açılırsa ödemeyi Google alır, kart bilgilerini biz görmeyiz.</li>
+</ul>
+<p>Bütün internet hizmetleri gibi bunlar da bağlandığında <b>IP adresini</b> teknik olarak görür ve kendi gizlilik politikalarına göre davranır.</p>
+<p>Bu hizmetlerin sunucuları <b>Türkiye dışında</b> olabilir. Bu yüzden yukarıdaki veriler, hizmetin çalışması için gerekli olduğu kadar yurt dışında işlenir (KVKK m. 9, GDPR 5. bölüm). Verilerini bunların dışında kimseyle paylaşmayız. İstisna, yetkili makamların hukuka uygun talepleridir. O durumda da ancak 3. bölümde "görebilir" dediğimiz bilgileri verebiliriz.</p>
+
+<h2>7. Ne kadar saklıyoruz?</h2>
+<ul>
+<li><b>Mesaj paketleri:</b> teslim edilince silinir. Teslim edilemeyen paket, alıcının telefonu bağlanana ya da alıcı hesabını silene kadar şifreli bekler.</li>
+<li><b>Bekleyen bildirimler:</b> Google'da şifreli olarak en çok 28 gün, aramalarda 45 saniye.</li>
+<li><b>Hesap kaydın, numaran, bildirim adresin:</b> hesabın durduğu sürece. Uygulamayı kaldırmak hesabını silmez. Kullanılmayan hesaplar kendiliğinden silinmez.</li>
+<li><b>Şikayetler, engellendi işareti ve kapatılan hesap kaydı:</b> kötüye kullanımı önlemek ve yasal yükümlülükler için gerekli olduğu sürece. Bunlar için kendiliğinden silinen bir süre yoktur; silinmesini isteyebilirsin, talebini değerlendiririz.</li>
+<li><b>Bize yazdığın e-postalar:</b> talebin sonuçlanana kadar. Yasa daha uzun saklamamızı gerektiriyorsa o süre boyunca.</li>
+<li><b>Telefonundaki veriler:</b> sen silene, Sıfır İz kullanana, çıkış yapana ya da uygulamayı kaldırana kadar.</li>
+</ul>
+<p>1.26.23 öncesi sürümlerde profil ve kişi listesi bulutta şifresiz duruyordu. Bu eski kayıtlar 25 Aralık 2026'da silindi.</p>
+
+<h2>8. Hesabını ve verilerini silme</h2>
+<ul>
+<li><b>Uygulamadan:</b> <i>Ayarlar → Hesap → Hesabı ve verileri sil</i>.</li>
+<li><b>Uygulamaya erişemiyorsan ya da hesabın kapatıldıysa:</b> <a href="hesap-silme.html">Hesap ve Veri Silme</a> sayfasındaki yolu izle ya da <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a> adresine yaz.</li>
+</ul>
+<p>Silince şifreli profilin, kişi listen, grup yedeğin, kullanıcı adı kodun, bildirim adresin ve bekleyen paketlerin sunucudan, sohbetlerin de telefonundan silinir. Arkadaşlarına haber gider; bu haber ulaşınca seninle olan bire bir sohbet onların telefonundan da kalkar. Gruplara yazdıkların ve başkalarının ayrıca kaydettikleri onlarda kalır.</p>
+<p><b>Silmeden sonra kalabilenler:</b></p>
+<ul>
+<li>Biri seni engellediyse ya da şikayet ettiyse: hesap kodun, NullChat numaran, engellendi işareti ve hakkındaki şikayetler. Aynı Google hesabıyla dönersen engeller ve yasaklar böylece geçerli kalır.</li>
+<li>Sen birini şikayet ettiysen: o şikayet, içindeki yazılar ve kısa kodunla birlikte kalır. Adın ve numaran içinde yazmaz.</li>
+</ul>
+<p><b>Sıfır İz</b> farklıdır: hesabını ve profilini korur; sohbetlerini, gruplarını, kişilerini, engel listeni ve bekleyen paketlerini siler.</p>
+
+<h2>9. Güvenlik ve sınırları</h2>
+<ul>
+<li>Sunucu bağlantıları şifrelidir (HTTPS / WSS). Mesajlarda P-256 anahtar anlaşması ve AES-256-GCM, aramalarda DTLS-SRTP kullanılır.</li>
+<li>Gizli anahtarın telefonundan çıkmaz. Veri tabanına giriş yapmadan ulaşılamaz.</li>
+<li>Kişi bilgisindeki <b>güvenlik kodunu</b> karşındakiyle karşılaştır. Aynıysa şifreleme doğru kişiyle kurulmuştur.</li>
+<li>Uygulamada ekran görüntüsü engellidir. Bu engel, ekranın başka bir cihazla fotoğraflanmasını durduramaz.</li>
+<li>Şifreleme, telefonunu eline geçiren birine ya da karşındaki kişinin mesajı başkasına göstermesine karşı koruma sağlamaz.</li>
+</ul>
+<p>Hiçbir sistem tamamen risksiz değildir. Verilerini etkileyen bir ihlal olursa yasaların gerektirdiği bildirimleri yaparız.</p>
+
+<h2>10. Çocuklar</h2>
+<p>NullChat <b>18 yaş ve üzeri</b> içindir. 18 yaşından küçüklerin verisini bilerek toplamayız. Bir çocuğun hesabı olduğunu düşünüyorsan bize yaz; inceler ve hesabı kapatırız.</p>
+
+<h2>11. Hakların</h2>
+<p>KVKK'nın 11. maddesine ve GDPR'ye göre şunları isteyebilirsin:</p>
+<ul>
+<li>Verilerinin işlenip işlenmediğini, neden işlendiğini ve kime aktarıldığını öğrenmek</li>
+<li>Verilerinin bir kopyasını almak</li>
+<li>Yanlış ya da eksik bilgiyi düzelttirmek</li>
+<li>Verilerini sildirmek ve bunun aktarılan yerlere bildirilmesini istemek</li>
+<li>İşlemeye itiraz etmek, işlemenin sınırlandırılmasını istemek, verdiğin onayı geri almak</li>
+<li>Kanuna aykırı işleme yüzünden zarar gördüysen zararının giderilmesini istemek</li>
+</ul>
+<p>Çoğunu uygulamanın içinden yapabilirsin. Gerisi için <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a> adresine NullChat numaranla yaz. Hesabın sana ait olduğunu anlamak için ek bilgi isteyebiliriz. En geç <b>30 gün</b> içinde ücretsiz cevaplarız. Şifreli verileri biz de açamadığımız için onların okunur kopyasını veremeyiz; bunları kendi telefonunda görebilirsin.</p>
+<p>Cevabımız yetersizse Kişisel Verileri Koruma Kurulu'na, Avrupa'daysan bulunduğun ülkenin veri koruma kurumuna şikayette bulunabilirsin.</p>
+
+<h2>12. Değişiklikler</h2>
+<p>Bu politikayı güncelleyebiliriz. Güncel metin uygulamada ve web sayfamızda yayımlanır, üstteki tarih değişir. Önemli bir değişikliği uygulamada ya da güncelleme notlarında ayrıca duyururuz.</p>
+
+<h2>13. İletişim</h2>
 <p><a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a></p>
 
 <hr>
+<div lang="en">
 <h1 id="english">NullChat Privacy Policy (English)</h1>
-<p class="muted">Last updated: December 24, 2026</p>
+<p class="muted">App: NullChat (<code>com.anonim.chat</code>) · Last updated: 25 December 2026</p>
 
-<p>This policy explains what data the NullChat Android app (package <code>com.anonim.chat</code>) processes, why, and what choices you have. Contact the developer at <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a>.</p>
-
-<h2>1. Data we process</h2>
+<div class="box">
+<h2>In short</h2>
 <ul>
-<li><b>Google account information:</b> When you sign in with Google, the sign-in proof issued by Google (it contains your name, email address and the address of your profile photo) is checked by our own server function at that moment. Our server does <b>not</b> save these; it stores a code derived from your Google account that is very hard to reverse, and your NullChat number. Only your phone remembers your email address.</li>
-<li><b>Profile information:</b> Your display name, nickname, "about" text, profile photo and (if you add it) phone number are <b>encrypted</b> on your phone and are stored in the cloud (Google Firebase, Cloud Firestore) only in encrypted form. Only your friends can open them; <b>the owner of the app cannot read them either</b>. Your username itself is not written; a code derived from it that is hard to reverse is stored so friends can find you. The following is stored unencrypted: your NullChat number, your account code, your public encryption key, the random code of your message box, your notification address and when these last changed. A NullChat user who knows your number can read these technical details in order to reach you.</li>
-<li><b>Friend requests and contact list:</b> Friend requests travel as encrypted packets, like messages. Your contact list is stored in the cloud as an <b>encrypted backup</b> that only the key on your phone can open; we cannot see who your friends are. If your phone has a screen lock and Android backup turned on, this key is also placed in Google's end-to-end encrypted device backup, so your list returns on a new phone. Without that backup the list cannot be opened on a new phone.</li>
-<li><b>Messages:</b> Regular chat and group messages are sent <b>end-to-end encrypted</b> from your device. They pass through the server as closed packets that show neither the content nor the sender, and are deleted after delivery. The server can only see which account a packet belongs to, its size and its time; network services also technically see the IP address of the connection. Your messages are never sent unencrypted: if the other person has not updated the app yet, your message waits on your phone and is sent once they update. Your message history is kept only on your device; part of it (for example the latest messages shown in a notification) is not additionally encrypted on the device. <b>GhostChat</b> messages are kept only in device memory (RAM) and are not written to disk or a database.</li>
-<li><b>Groups:</b> When you create or join a group, the group name, members' user IDs and display names, each member's role (admin/member) and the group photo are delivered to the other members' devices. Joining requires a separate invitation sent to each person, and an invitation can be used only once. The group name and member list (not the group photo or messages) are backed up in your encrypted cloud record that only you can open; group messages and photos are stored on devices only, like regular messages. If you leave or are removed from a group, the group and its messages are deleted from your device.</li>
-<li><b>Photos, GIFs and stickers:</b> A single photo you take or pick from your gallery in a regular chat (resized on your device), and images you send from your keyboard (GIFs/stickers), are encrypted and pass briefly through our server (Cloud Firestore) so they can be delivered, and are deleted from the server after delivery. Like your message history, they are kept locally on your device. Photos, GIFs and stickers cannot be sent in GhostChat.</li>
-<li><b>Notification data:</b> A device notification address (FCM token) is stored in the cloud to send push notifications. Notification services (Cloudflare, Google) only see this address, whether the notification is a call, and an <b>encrypted</b> packet. The sender's name and the message text are inside that packet and are opened only on your phone.</li>
-<li><b>Encryption key:</b> For end-to-end encryption a key pair is created on your device. Only the <b>public key</b> is stored in the cloud with your account (so friends can send you encrypted messages); the <b>private key</b> never leaves your device and is not sent to the cloud.</li>
-<li><b>Voice calls:</b> The microphone is turned on when you call a friend or a group, or answer an incoming call. Conversations are <b>not recorded or stored</b>. The short technical details needed to set up a call (call offer, answer and end notice) are encrypted like messages and pass briefly through the server and real-time delivery services so they can be delivered. Audio flows encrypted between phones (in a group call each participant connects separately to each of the other participants; up to 10 people) and is relayed through a TURN relay server (ExpressTURN), which cannot decrypt it and only technically sees IP addresses to set up the connection. This way the other person normally does not see your IP address. Exception: if the relay server cannot be reached or no connection can be made through it, the call is tried over a direct connection between the phones so that it does not drop (Google's STUN server is used to find the connection address); in that case your IP address may be visible to the other person during that call. The audio is still end-to-end encrypted. In a group call, your joined, left or declined status is likewise encrypted and passed to the group members. Call history (who called whom, for how long) is not kept on the server. The incoming-call notification is also encrypted; notification services cannot see the caller's name.</li>
-<li><b>Voice messages:</b> When you press the microphone button in a normal chat or a group and record a voice message, the microphone is on only while you record; if you cancel before sending, the recording is sent nowhere. The voice message you send (the audio recording compressed on your device, its duration and waveform) is encrypted like a message and passes briefly through the server (Cloud Firestore) so it can be delivered, and is deleted from the server after delivery; like your message history, it is stored only on devices. Voice messages cannot be sent in GhostChat.</li>
-<li><b>Blocked users and reports:</b> The list of users you block is stored in the cloud only in your encrypted record that only you can open. In addition, a mark is kept for a blocked number that does <b>not</b> say who blocked it. When you report a user, the reported user's ID, the reason you choose, the description you write (required), where the report was made (chat, group or profile) and the time are saved on our server. Your name and user ID are not written; a short code derived from you is used instead. Unless you turn it off on the report screen, the latest messages of that chat (up to 51 messages, written by both sides) <b>are attached</b> to the report. You can view all of them before sending; names, e-mail addresses, long numbers, photos and voice messages are not sent. Only the owner of the app reads these records, to review the report. So that blocks and reports stay valid if an account is deleted and opened again, the code derived from the Google account of the blocked or reported person, which is very hard to reverse, and their user ID are kept even if the account is deleted; their name and e-mail address are not written to this record.</li>
+<li>Your messages, photos, videos and voice are <b>end-to-end encrypted</b>. We cannot read them.</li>
+<li>Your name, phone number, contact list and groups are kept in the cloud <b>only in encrypted form</b>.</li>
+<li>We can see some technical data: your NullChat number, random codes, and the size and time of packets.</li>
+<li>The one exception is a <b>report</b>: when you report someone, we read the messages you attach.</li>
+<li>There are no ads and no analytics tools. We do not sell your data.</li>
+<li>You can delete your account in the app at any time.</li>
 </ul>
-<p>NullChat does <b>not</b> collect your location, contacts or advertising ID. <b>Microphone:</b> used only when you start or answer a voice call, or while you record a voice message; it never listens in the background. Calls are not recorded; only voice messages that you record and send are stored. <b>Camera:</b> we use the camera permission only when you tap "Camera" in the photo button of a chat to take a photo; the camera never runs in the background and the photo is sent only after you confirm it. <b>Gallery:</b> the app does not access your gallery; only the single photo you choose in the system picker is shared. The app contains <b>no ads and no analytics</b>. We do not sell your data.</p>
+</div>
 
-<h2>2. Why we use it</h2>
-<p>Only to run the app: signing you in, finding friends, delivering messages and notifications, and managing your account. Your data is not used for advertising or profiling.</p>
+<h2>1. Who we are</h2>
+<p>This policy applies to the NullChat Android app (<code>com.anonim.chat</code>). For the purposes of Türkiye's Personal Data Protection Law No. 6698 (KVKK) and the EU General Data Protection Regulation (GDPR), <b>the data controller is the developer of the app</b>. The developer's name is shown on NullChat's Google Play page.</p>
+<p>For all questions and requests: <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a></p>
 
-<h2>3. Third-party services</h2>
+<h2>2. What data we process</h2>
+
+<h3>Sign-in and account</h3>
 <ul>
-<li><b>Google Firebase</b> (Google Sign-In, Firebase Authentication, Cloud Firestore, Firebase Cloud Messaging): sign-in, encrypted account record and push notifications</li>
-<li><b>Cloudflare Workers:</b> our small server function that checks sign-in, forwards encrypted notifications to Google, provides call server details and carries out account deletion. We do not record these requests.</li>
-<li><b>Public MQTT brokers (HiveMQ, EMQX)</b> used for real-time delivery of encrypted message packets. Packets go to a random box code that does not show your name or number.</li>
-<li><b>Google Play Billing:</b> optional "Support" payments in Settings are made only through Google Play. Google processes card and payment details; NullChat does not see them or save them on its server. Whether you have supported the app is kept only on your phone.</li>
-<li><b>ExpressTURN (TURN):</b> relay server that passes encrypted call audio between phones during voice calls (including group calls). It cannot decrypt the audio; it only forwards encrypted packets.</li>
-<li><b>Google connectivity check:</b> to tell whether the internet really works, the app sends an empty request to Google's small public check addresses (<code>connectivitycheck.gstatic.com</code>, <code>www.google.com</code>). No message, account or contact data is sent; Google can see the request with your IP address.</li>
+<li>You sign in with your Google account. Google gives us proof of sign-in that contains your name, email address and the address of your profile photo. Our server checks it at that moment and <b>does not store it</b>.</li>
+<li>Instead we store an <b>account code</b> derived one way from your Google account and your 8-digit <b>NullChat number</b>. Google Firebase also keeps the time this account code was created and last signed in.</li>
+<li>Your email address stays only on your phone.</li>
 </ul>
 
-<h2>4. Security</h2>
-<p><b>Our database cannot be reached without signing in; a signed-in user can see, apart from their own record and the packets sent to them, only the technical details listed in section 1.</b> Because your name, contact list, groups and messages are encrypted on your phone, even the owner of the app, who can look at the database, cannot read them. All server connections use encrypted channels (TLS/HTTPS/WSS). Regular chat and group messages are additionally <b>end-to-end encrypted</b> (ECDH P-256 key agreement and AES-256-GCM); the private key stays only on your device. If you reinstall the app or change devices a new key is created, the other person sees a "security code changed" notice, and their messages are not sent to you until they approve the new code. You can compare the <b>security code</b> on the contact info screen with the other person to verify the encryption. We recommend using your account on a single device. Encryption does not protect against screenshots, the other person copying a message, or someone with access to your phone. In GhostChat rooms, messages are also encrypted between devices using ECDH key exchange. <b>Voice calls</b> flow encrypted between phones (DTLS-SRTP); call setup details travel over the same end-to-end encrypted path as messages. The other person can record the call on their own device. No system is completely risk-free.</p>
-
-<h2>5. Retention and deletion</h2>
+<h3>Your profile</h3>
 <ul>
-<li>Delivered message packets are deleted from the server. GhostChat messages disappear from device memory when the app closes or you delete them.</li>
-<li>Your encrypted account record, notification address and technical details are kept while your account exists.</li>
-<li>In versions of the app before 1.26.23, the profile and contact list were stored unencrypted in the cloud. When you update the app and sign in, this old record is encrypted and the unencrypted copy is deleted.</li>
-<li>When you delete your account, all data that belongs to you is deleted. The only exception: if someone blocked or reported you, your user ID, the code derived from your account and the reports about you are kept for as long as needed to prevent abuse and meet legal obligations. If you were never blocked or reported, nothing is kept.</li>
-<li><b>To delete your account:</b> in the app go to <i>Settings → Manage Account → Delete Account</i>. See <a href="hesap-silme.html">Account and Data Deletion</a>. If you cannot access the app, email <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a> to request deletion, and include your NullChat number.</li>
+<li>Sign-up asks for a name, a username and a phone number. No SMS is sent to the number. You can remove the number later on the Profile screen.</li>
+<li>A nickname, about text and profile photo are optional. Your first photo is the one on your Google account. Until you change it, your friends' phones download that photo directly from Google.</li>
+<li>This information is <b>encrypted on your phone</b> before it goes to the cloud. Only your friends and the people you send a friend request to can open it, <b>including your phone number</b>. When you remove a friend, your profile key is renewed.</li>
+<li>Your username itself is not stored, only a code made from it, so that friends can find you. The code cannot be reversed directly, but someone who guesses a username can test it and find whose it is.</li>
 </ul>
 
-<h2>6. Children</h2>
-<p>NullChat is not directed to anyone under 18 and does not knowingly collect their data. If you believe a child has an account, contact us and we will delete it.</p>
+<h3>Contacts and groups</h3>
+<ul>
+<li>Your contact list, group names, group members and blocked users are kept in the cloud in an encrypted record that <b>only your key can open</b>.</li>
+<li>If your phone has a screen lock and Android backup turned on, this key is also placed in Google's end-to-end encrypted backup, so your list returns on a new phone. Without that backup the list cannot be opened on a new phone.</li>
+<li>When you join a group, its members receive your name (or nickname), your NullChat number and your role. The group photo travels encrypted from member to member.</li>
+</ul>
 
-<h2>7. Your rights</h2>
-<p>The app developer is the data controller (including under Turkey's Personal Data Protection Law, KVKK). You may request access to, correction of, deletion of, or object to the processing of your data using the in-app settings or by emailing <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a>.</p>
+<h3>Messages, photos, videos, voice</h3>
+<ul>
+<li>All of them are encrypted on your phone and opened only on the recipient's phone. They pass through the server as a closed packet. The packet <b>does not name the sender</b>.</li>
+<li>The server shows who the packet is for (account code), its size and its time.</li>
+<li>The packet is deleted from the server after the recipient's phone receives it.</li>
+<li>If someone's security code changes, no message goes to them until you approve it. If encrypted sending is not possible, the message is not sent unencrypted; it waits on your phone.</li>
+<li><b>View-once and timed photos</b> are deleted on the recipient's phone when opened. They are not kept on the sender's phone either.</li>
+</ul>
 
-<h2>8. Changes and contact</h2>
-<p>We may update this policy; the latest version is always published on this page. Using the app also means you accept the <a href="kosullar.html#english">Terms of Use</a>. Contact: <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a></p>
+<h3>GhostChat</h3>
+<p>GhostChat text stays only in the temporary memory (RAM) of the two phones. It is not written to disk or to the database. It travels encrypted between the phones through real-time delivery services. Photos, videos and voice cannot be sent in GhostChat.</p>
+
+<h3>Voice calls</h3>
+<ul>
+<li>We <b>do not record calls and cannot listen to them</b>. Audio flows encrypted between phones.</li>
+<li>Audio normally passes through a relay server called ExpressTURN. It cannot decrypt the audio; it sees your IP address in order to connect you. This way the other person does not see your IP address.</li>
+<li><b>Exception:</b> in a one-to-one call, if a connection through the relay cannot be made, a direct connection is also tried so that the call does not fail. In that case <b>your IP address may be visible to the other person</b>. Google's STUN server also sees your IP address during this attempt. Group calls always use the relay server.</li>
+<li>Your call history stays only on your phone.</li>
+</ul>
+
+<h3>Notifications</h3>
+<ul>
+<li>Your phone's notification address (FCM token) is stored on the server. Google also gives the app installation an identifier.</li>
+<li>A notification passes through our server and Google as an <b>encrypted packet</b>. The sender's name and the message are opened only on your phone. Google sees only which phone the notification is for and whether it is a call.</li>
+<li>Our server technically sees, at that moment, the account asking for the notification and the address it goes to. We <b>do not record</b> these.</li>
+<li>You can hide message text in notifications in Settings.</li>
+</ul>
+
+<h3>GIF and sticker search</h3>
+<p>The GIF tab uses a service called <b>KLIPY</b>. You are asked for consent the first time; without it, the app does not connect to KLIPY. If you agree, KLIPY sees your IP address, the word you search for and a random number specific to this installation. Your messages, name and NullChat number do not go to KLIPY. The GIF you choose is sent encrypted, and the other person does not connect to KLIPY.</p>
+
+<h3>Reports and blocking</h3>
+<ul>
+<li>For a report, the following is saved on the server in <b>readable</b> form: the reported person's NullChat number, the reason you choose, the description you write, where the report was made and its time.</li>
+<li>"Attach recent conversation" is on by default. If you leave it on, the recent messages of <b>both sides</b> (at most 51) are attached. You can see all of them before sending and turn this off.</li>
+<li>Photos, videos and voice are not sent; a label such as "[Photo]" takes their place. Email addresses and long numbers are hidden. <b>Names and other details written inside a message are not hidden</b>. The place and time of messages you deleted from your phone in that chat are also shown.</li>
+<li>Your name and number are not written in the report. A short code made from you is used instead. The other person never sees it, but while your account exists it is technically possible to find that the code is yours.</li>
+<li>Only the owner of the app reads these records, to review the report.</li>
+<li>When you block someone, a "blocked" mark is placed on their number. It does not say who blocked them. The mark stays even if you later unblock them.</li>
+</ul>
+
+<h3>Kept only on your phone</h3>
+<ul>
+<li>Your message history and media are stored encrypted on your phone.</li>
+<li>The latest message lines shown in notifications, contact and group names and call history are kept in the app's own storage and are not separately encrypted. Other apps cannot access this storage.</li>
+<li>For notifications and chat shortcuts, the contact's name and picture are given to your phone's Android system.</li>
+<li>Your app lock PIN is not stored, only a code made from it. Your fingerprint or face <b>never reaches us</b>; Android only tells the app whether it matched.</li>
+<li>If the app crashes, a short technical note is kept on your phone and is not sent to us. If Google's usage and diagnostics sharing is on, Google may show us crash reports through Google Play that contain no contacts or messages.</li>
+</ul>
+
+<h2>3. What the owner of the app can see</h2>
+<p><b>Can see:</b></p>
+<ul>
+<li>NullChat numbers, account codes, username codes and how they match</li>
+<li>Your public encryption key, message box code and notification address</li>
+<li>The number, size and time of encrypted records and waiting packets</li>
+<li>That a number was blocked (not by whom), and the reports we receive</li>
+</ul>
+<p><b>Cannot see:</b></p>
+<ul>
+<li>Your messages, photos, voice and calls (except text attached to a report)</li>
+<li>Your name, phone number, profile, contact list and groups</li>
+<li>Your email address (unless you write to us)</li>
+</ul>
+<p>The app of a NullChat user who knows your number can also read your public key, message box code and notification address in order to reach you.</p>
+
+<h2>4. What permissions are for</h2>
+<ul>
+<li><b>Microphone:</b> only during voice calls and while recording a voice message.</li>
+<li><b>Camera:</b> only when you choose to take a photo or video in a chat.</li>
+<li><b>Photos:</b> we do not ask for general access to your gallery. We receive only the photos and videos you pick.</li>
+<li><b>Storage (Android 9 and below):</b> only when you choose "Save to gallery".</li>
+<li><b>Notifications:</b> to tell you about messages, requests and calls.</li>
+<li><b>Phone state:</b> to know whether you are on another phone call and how strong the signal is. We do not read your number or call logs. Calls work even if you refuse it.</li>
+<li><b>Fingerprint / face:</b> only if you turned on the app lock.</li>
+<li><b>Running in the background and at startup:</b> so that messages and calls arrive while the app is closed.</li>
+</ul>
+<p>You can withdraw permissions in your phone's settings at any time.</p>
+<p><b>What we do not collect:</b> your location, address book, advertising ID, SMS messages, or statistics about how you use the app.</p>
+
+<h2>5. Why, and on what legal basis</h2>
+<ul>
+<li><b>To provide the service</b> (setting up and performing the contract; KVKK Art. 5/2-c, GDPR Art. 6(1)(b)): sign-in, profile, contacts, delivery of messages, calls and notifications, account deletion.</li>
+<li><b>To protect users and the service</b> (legitimate interest; KVKK Art. 5/2-f, GDPR Art. 6(1)(f)): reviewing reports, keeping blocks and closed accounts valid, limiting excessive requests.</li>
+<li><b>For legal obligations and protecting rights</b> (KVKK Art. 5/2-ç and 5/2-e, GDPR Art. 6(1)(c) and 6(1)(f)): answering lawful requests from authorities, exercising or defending a right.</li>
+<li><b>With your consent</b> (KVKK Art. 5/1, GDPR Art. 6(1)(a)): KLIPY search, and phone permissions such as camera and microphone.</li>
+</ul>
+<p>We do not use your data for advertising or profiling. No fully automated decision is made about you; a person reviews reports.</p>
+
+<h2>6. Services we use and transfers abroad</h2>
+<ul>
+<li><b>Google Firebase and Google sign-in:</b> sign-in checks, encrypted records, packets in transit, notifications.</li>
+<li><b>Cloudflare:</b> runs our small server, which checks sign-in, forwards notifications and carries out account deletion. We do not record requests. To stop too many sign-in attempts, your IP address is held briefly in memory only.</li>
+<li><b>HiveMQ and EMQX:</b> public real-time delivery servers. They see only encrypted packets, a random box code and your IP address. We have no special contract with these two services, which is why we send nothing readable there.</li>
+<li><b>ExpressTURN:</b> relays encrypted audio in calls.</li>
+<li><b>KLIPY:</b> GIF and sticker search, only if you agree.</li>
+<li><b>Google Play:</b> distribution of the app. "Support" payments are currently off. If they are turned on, Google takes the payment and we do not see card details.</li>
+</ul>
+<p>Like all internet services, these technically see your <b>IP address</b> when you connect, and they follow their own privacy policies.</p>
+<p>Their servers may be <b>outside Türkiye</b>. For this reason the data above is processed abroad as far as needed to run the service (KVKK Art. 9, GDPR Chapter V). We share your data with no one else. The exception is a lawful request from an authority; even then we can give only the information listed under "Can see" in section 3.</p>
+
+<h2>7. How long we keep it</h2>
+<ul>
+<li><b>Message packets:</b> deleted once delivered. A packet that cannot be delivered waits, encrypted, until the recipient's phone connects or the recipient deletes their account.</li>
+<li><b>Waiting notifications:</b> encrypted at Google for at most 28 days, or 45 seconds for calls.</li>
+<li><b>Your account record, number and notification address:</b> for as long as your account exists. Uninstalling the app does not delete your account. Unused accounts are not deleted automatically.</li>
+<li><b>Reports, the "blocked" mark and records of closed accounts:</b> for as long as needed to prevent abuse and meet legal obligations. There is no automatic deletion period; you can ask for deletion and we will review your request.</li>
+<li><b>Emails you send us:</b> until your request is settled, or longer if the law requires it.</li>
+<li><b>Data on your phone:</b> until you delete it, use Zero Trace, sign out or uninstall the app.</li>
+</ul>
+<p>In versions before 1.26.23 the profile and contact list were stored unencrypted in the cloud. Those old records were deleted on 25 December 2026.</p>
+
+<h2>8. Deleting your account and data</h2>
+<ul>
+<li><b>In the app:</b> <i>Ayarlar → Hesap → Hesabı ve verileri sil</i> (Settings → Account → Delete account and data).</li>
+<li><b>If you cannot use the app or your account was closed:</b> follow the steps on the <a href="hesap-silme.html#english">Account and Data Deletion</a> page or write to <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a>.</li>
+</ul>
+<p>Your encrypted profile, contact list, group backup, username code, notification address and waiting packets are deleted from the server, and your chats from your phone. Your friends are notified; once the notice arrives, the one-to-one chat with you is removed from their phones too. What you wrote in groups, and anything others saved separately, stays with them.</p>
+<p><b>What may remain after deletion:</b></p>
+<ul>
+<li>If someone blocked or reported you: your account code, NullChat number, the "blocked" mark and the reports about you. This keeps blocks and bans valid if you return with the same Google account.</li>
+<li>If you reported someone: that report stays, with its text and the short code. It does not contain your name or number.</li>
+</ul>
+<p><b>Zero Trace</b> (Sıfır İz) is different: it keeps your account and profile and deletes your chats, groups, contacts, blocked list and waiting packets.</p>
+
+<h2>9. Security and its limits</h2>
+<ul>
+<li>Server connections are encrypted (HTTPS / WSS). Messages use P-256 key agreement and AES-256-GCM; calls use DTLS-SRTP.</li>
+<li>Your private key never leaves your phone. The database cannot be reached without signing in.</li>
+<li>Compare the <b>security code</b> on the contact screen with the other person. If it matches, the encryption is set up with the right person.</li>
+<li>Screenshots are blocked inside the app. This cannot stop someone from photographing the screen with another device.</li>
+<li>Encryption does not protect you from someone who gets hold of your phone, or from the other person showing your message to someone else.</li>
+</ul>
+<p>No system is completely free of risk. If a breach affects your data, we will make the notifications the law requires.</p>
+
+<h2>10. Children</h2>
+<p>NullChat is for people aged <b>18 and over</b>. We do not knowingly collect data from anyone under 18. If you think a child has an account, write to us; we will look into it and close the account.</p>
+
+<h2>11. Your rights</h2>
+<p>Under Article 11 of the KVKK and the GDPR you can ask to:</p>
+<ul>
+<li>Learn whether your data is processed, why, and to whom it is transferred</li>
+<li>Get a copy of your data</li>
+<li>Have wrong or incomplete information corrected</li>
+<li>Have your data deleted, and have this passed on to those it was transferred to</li>
+<li>Object to processing, ask for it to be restricted, or withdraw your consent</li>
+<li>Claim compensation if you suffered damage from unlawful processing</li>
+</ul>
+<p>You can do most of this in the app. For the rest, write to <a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a> with your NullChat number. We may ask for extra information to make sure the account is yours. We reply free of charge within <b>30 days</b> at the latest. Because we cannot open encrypted data, we cannot give you a readable copy of it; you can see it on your own phone.</p>
+<p>If our answer is not enough, you can complain to the Turkish Personal Data Protection Board or, in Europe, to the data protection authority of your country.</p>
+
+<h2>12. Changes</h2>
+<p>We may update this policy. The current text is published in the app and on our web page, and the date at the top changes. We also announce important changes in the app or in the update notes.</p>
+
+<h2>13. Contact</h2>
+<p><a href="mailto:newappcreator00@gmail.com">newappcreator00@gmail.com</a></p>
+<p>If this translation differs from the Turkish text, the Turkish text applies, without limiting your mandatory rights.</p>
+</div>
 </main>
 </body>
 </html>

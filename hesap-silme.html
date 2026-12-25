@@ -18,60 +18,105 @@ ul { padding-left: 22px; }
 li { margin: 6px 0; }
 hr { border: none; border-top: 1px solid #e2e8f0; margin: 40px 0; }
 .nav a { margin-right: 14px; font-size: 14px; }
+h3 { font-size: 16px; margin: 22px 0 4px; }
+.box h2 { margin-top: 4px; }
+ol { padding-left: 22px; }
+body { overflow-wrap: break-word; }
+@media (prefers-color-scheme: dark) { a { color: #25d366; } .muted { color: #8696a0; } hr { border-color: #233138; } }
 </style>
 </head>
 <body>
 <main>
 <p class="nav"><a href="kosullar.html">Kullanım Koşulları</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="hesap-silme.html">Hesap ve Veri Silme</a></p>
+<p class="muted"><a href="#english">English version below</a></p>
 <h1>NullChat: Hesap ve Veri Silme</h1>
-<p class="muted">Uygulama: NullChat (<code>com.anonim.chat</code>) · Son güncelleme: 24 Aralık 2026</p>
+<p class="muted">Uygulama: NullChat (<code>com.anonim.chat</code>) · Son güncelleme: 25 Aralık 2026</p>
 
 <h2>Yöntem 1: Uygulamadan sil (en hızlısı)</h2>
 <ol>
-<li>NullChat'i aç ve giriş yap.</li>
-<li><b>Ayarlar → Hesabı Yönet</b> bölümüne gir.</li>
-<li><b>Hesabı Sil</b> düğmesine dokun ve onayla.</li>
+<li>NullChat'i aç ve giriş yap. Uygulamayı kaldırdıysan yeniden kurup aynı Google hesabıyla girebilirsin.</li>
+<li><b>Ayarlar</b>'a gir, en alttaki <b>Hesap</b> bölümüne in.</li>
+<li><b>Hesabı ve verileri sil</b>'e, sonra <b>Kalıcı Sil</b>'e dokun.</li>
 </ol>
+<p>İnternet gerekir ve birkaç saniye sürer. Bağlantı koparsa silme, internet gelince kendiliğinden sürer.</p>
+<div class="box"><b>Dikkat:</b> uygulamayı telefondan kaldırmak hesabını silmez.</div>
 
-<h2>Yöntem 2: E-posta ile talep et</h2>
-<p>Uygulamaya erişemiyorsan veya uygulamayı kaldırdıysan, NullChat'e giriş yaptığın Google hesabının e-posta adresinden <a href="mailto:newappcreator00@gmail.com?subject=NullChat%20hesap%20silme%20talebi">newappcreator00@gmail.com</a> adresine "NullChat hesap silme talebi" konulu bir e-posta gönder ve <b>8 haneli NullChat numaranı</b> yaz. Sunucumuzda e-posta adresin bulunmadığı için hesabı numaradan buluruz; hesabın sana ait olduğundan emin olmak için ek bir doğrulama isteyebiliriz. Talebin doğrulandıktan sonra en geç 30 gün içinde işlenir.</p>
+<h2>Yöntem 2: E-posta ile iste</h2>
+<p>Uygulamaya erişemiyorsan ya da hesabın kapatıldıysa, NullChat'e giriş yaptığın Google hesabının adresinden <a href="mailto:newappcreator00@gmail.com?subject=NullChat%20hesap%20silme%20talebi">newappcreator00@gmail.com</a> adresine yaz.</p>
+<ul>
+<li>Konu: <b>NullChat hesap silme talebi</b></li>
+<li>İçinde <b>8 haneli NullChat numaran</b> olsun.</li>
+</ul>
+<p>Sunucumuzda e-posta adresin bulunmaz, hesabı numaradan buluruz. Hesabın sana ait olduğundan emin olmak için ek bir doğrulama isteyebiliriz. Doğrulanan talepler en geç <b>30 gün</b> içinde yerine getirilir.</p>
 
 <h2>Neler silinir?</h2>
 <ul>
-<li>Şifreli profilin (görünen ad, takma ad, hakkında yazısı, profil fotoğrafı, varsa telefon numarası), kullanıcı adı kodun ve NullChat numaran</li>
-<li>Şifreli arkadaş listen ve sana gelip henüz teslim edilmemiş bütün paketler (mesaj, arkadaşlık isteği)</li>
-<li>Hesabına bağlı grup listesi yedeği (grup adları ve üyeler)</li>
-<li>Engellenenler listesi</li>
-<li>Bildirim jetonun</li>
-<li>Cihazındaki tüm sohbetler ve oturum verileri (uygulamadan silerken)</li>
+<li>Şifreli profilin: ad, takma ad, "Hakkında" yazısı, fotoğraf, telefon numarası</li>
+<li>Kullanıcı adı kodun, NullChat numaran ve hesap kodun (aşağıdaki istisna dışında)</li>
+<li>Açık şifreleme anahtarın, mesaj kutusu kodun ve bildirim adresin</li>
+<li>Şifreli kişi listen, grup listen, isteklerin ve engellediklerin</li>
+<li>Sana gelip teslim edilmemiş bütün paketler</li>
+<li>Google Firebase'deki oturum kaydın</li>
+<li>Uygulamadan silersen telefonundaki sohbetler, fotoğraflar, arama geçmişi ve anahtarlar</li>
 </ul>
-<p>Arkadaşlarının cihazında daha önce teslim edilmiş mesajlar o kişilerin cihazında kalabilir; bunlar bizim erişimimizde değildir.</p>
+<p>Uygulamadan silince gruplarından çıkarsın ve arkadaşlarına haber gider. Haber ulaşınca seninle olan bire bir sohbet onların telefonundan da kalkar. Gruplara yazdıkların ve başkalarının ayrıca kaydettikleri onlarda kalır; bunlara erişemeyiz.</p>
 
-<h2>Neler saklanabilir?</h2>
-<p>Yasal bir yükümlülük olmadıkça, silme işleminden sonra hesabına ait kişisel veri saklamayız. Tek istisna: biri seni engellediyse ya da şikayet ettiyse kullanıcı kimliğin, hesabından üretilen bir kod ve hakkındaki şikayet kayıtları, kötüye kullanımı önlemek ve yasal yükümlülükler için gerekli olduğu sürece saklanır. Böylece engeller ve kapatılan hesaplar, hesap silinip yeniden açılsa da geçerli kalır.</p>
-<p>Daha fazla bilgi için <a href="gizlilik.html">Gizlilik Politikası</a>'na bak.</p>
+<h2>Neler kalabilir?</h2>
+<ul>
+<li><b>Biri seni engellediyse ya da şikayet ettiyse:</b> hesap kodun, NullChat numaran, engellendi işareti ve hakkındaki şikayetler. Hesap silinip yeniden açılsa da engeller ve yasaklar böylece geçerli kalır.</li>
+<li><b>Sen birini şikayet ettiysen:</b> o şikayet, eklediğin yazılar ve senden üretilen kısa bir kodla birlikte kalır. Adın ve numaran içinde yazmaz.</li>
+</ul>
+<p>Bunlar kötüye kullanımı önlemek ve yasal yükümlülükler için gerekli olduğu sürece saklanır. Bunların da silinmesini isteyebilirsin; talebini değerlendirip cevaplarız. Bu iki durum yoksa sunucumuzda hesabına ait bir kayıt kalmaz.</p>
+
+<h2>Hesabı silmeden veri silmek</h2>
+<p><i>Ayarlar → Hesap → Sıfır İz</i>; hesabını ve profilini korur, sohbetlerini, gruplarını, kişilerini, engel listeni ve bekleyen paketlerini siler. Telefon numaranı ve "Hakkında" yazını Profil ekranından ayrıca silebilirsin.</p>
+<p>Daha fazla bilgi: <a href="gizlilik.html">Gizlilik Politikası</a></p>
 
 <hr>
-<h1>NullChat: Account and Data Deletion (English)</h1>
-<h2>Option 1: Delete in the app</h2>
+<div lang="en">
+<h1 id="english">NullChat: Account and Data Deletion (English)</h1>
+<p class="muted">App: NullChat (<code>com.anonim.chat</code>) · Last updated: 25 December 2026</p>
+
+<h2>Option 1: Delete in the app (fastest)</h2>
 <ol>
-<li>Open NullChat and sign in.</li>
-<li>Go to <b>Settings → Manage Account</b>.</li>
-<li>Tap <b>Delete Account</b> and confirm.</li>
+<li>Open NullChat and sign in. If you uninstalled it, you can install it again and use the same Google account.</li>
+<li>Open <b>Ayarlar</b> (Settings) and scroll down to <b>Hesap</b> (Account).</li>
+<li>Tap <b>Hesabı ve verileri sil</b> (Delete account and data), then <b>Kalıcı Sil</b> (Delete permanently).</li>
 </ol>
+<p>You need an internet connection; it takes a few seconds. If the connection drops, deletion continues on its own once you are back online.</p>
+<div class="box"><b>Note:</b> uninstalling the app does not delete your account.</div>
+
 <h2>Option 2: Request by email</h2>
-<p>If you cannot access the app or have uninstalled it, email <a href="mailto:newappcreator00@gmail.com?subject=NullChat%20account%20deletion%20request">newappcreator00@gmail.com</a> from the Google account email you used to sign in, with the subject "NullChat account deletion request" and include your <b>8-digit NullChat number</b>. We do not keep your email address on our server, so we find the account by its number and may ask for an extra check to make sure it is yours. Verified requests are processed within 30 days.</p>
+<p>If you cannot use the app or your account was closed, write to <a href="mailto:newappcreator00@gmail.com?subject=NullChat%20account%20deletion%20request">newappcreator00@gmail.com</a> from the Google account you used to sign in.</p>
+<ul>
+<li>Subject: <b>NullChat account deletion request</b></li>
+<li>Include your <b>8-digit NullChat number</b>.</li>
+</ul>
+<p>Our server does not hold your email address, so we find the account by its number. We may ask for an extra check to make sure the account is yours. Verified requests are completed within <b>30 days</b>.</p>
+
 <h2>What is deleted</h2>
 <ul>
-<li>Your encrypted profile (display name, nickname, about text, profile photo, phone number if added), your username code and your NullChat number</li>
-<li>Your encrypted friend list and all packets waiting for you that have not been delivered yet (messages, friend requests)</li>
-<li>The group list backup linked to your account (group names and members)</li>
-<li>Your blocked-users list</li>
-<li>Your notification token</li>
-<li>All chats and session data on your device (when deleting from the app)</li>
+<li>Your encrypted profile: name, nickname, about text, photo, phone number</li>
+<li>Your username code, NullChat number and account code (except as described below)</li>
+<li>Your public encryption key, message box code and notification address</li>
+<li>Your encrypted contact list, group list, requests and blocked list</li>
+<li>All packets waiting for you that were not delivered</li>
+<li>Your sign-in record at Google Firebase</li>
+<li>If you delete in the app: the chats, photos, call history and keys on your phone</li>
 </ul>
-<p>Messages already delivered to your friends' devices may remain on their devices; we have no access to them. The only exception: if someone blocked or reported you, your user ID, a code derived from your account and the reports about you are kept for as long as needed to prevent abuse and meet legal obligations, so that blocks and closed accounts stay valid even if the account is deleted and opened again.</p>
-<p>See the <a href="gizlilik.html">Privacy Policy</a> for more.</p>
+<p>When you delete in the app, you leave your groups and your friends are notified. Once the notice arrives, the one-to-one chat with you is removed from their phones too. What you wrote in groups, and anything others saved separately, stays with them; we cannot reach it.</p>
+
+<h2>What may remain</h2>
+<ul>
+<li><b>If someone blocked or reported you:</b> your account code, NullChat number, the "blocked" mark and the reports about you. This keeps blocks and bans valid if the account is deleted and opened again.</li>
+<li><b>If you reported someone:</b> that report stays, with the text you attached and a short code derived from you. It does not contain your name or number.</li>
+</ul>
+<p>These are kept for as long as needed to prevent abuse and meet legal obligations. You can ask us to delete them too; we will review your request and reply. If neither case applies, no record of your account remains on our server.</p>
+
+<h2>Deleting data without deleting the account</h2>
+<p><i>Ayarlar → Hesap → Sıfır İz</i> (Zero Trace) keeps your account and profile and deletes your chats, groups, contacts, blocked list and waiting packets. You can also remove your phone number and about text on the Profile screen.</p>
+<p>More: <a href="gizlilik.html#english">Privacy Policy</a></p>
+</div>
 </main>
 </body>
 </html>
